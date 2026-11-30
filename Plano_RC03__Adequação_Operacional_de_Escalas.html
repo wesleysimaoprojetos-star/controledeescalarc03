@@ -1,0 +1,3363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Lemar Transportes — Sistema de Escala Rotativa RC03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Dark Asphalt & Dark Graphite */
+      --background: #121212;
+      --surface-container-low: #161616;
+      --surface-container: #1A1A1A;
+      --surface-container-high: #242424;
+      --surface-elevated: #2D2D2D;
+
+      /* Ink */
+      --on-surface: #F4F4F4;
+      --on-surface-variant: #B5B5B5;
+
+      /* Rules */
+      --outline: #525252;
+      --outline-variant: #2C2C2C;
+
+      /* Accents: Gold Yellow (#FFC700) */
+      --primary: #FFC700;
+      --primary-hover: #E5B300;
+      --on-primary: #141414;
+      --primary-container: #332800;
+      --on-primary-container: #FFE169;
+      --secondary: #8C8C8C;
+      --tertiary: #22C55E;
+      --error: #F87171;
+      --on-error: #141414;
+
+      /* Semantic */
+      --positive: #22C55E;
+      --positive-bg: #0D2616;
+      --positive-border: #194D2B;
+      --warning: #F59E0B;
+      --warning-bg: #2E2005;
+      --warning-border: #66480B;
+      --error-bg: #2E1111;
+      --error-border: #6B2121;
+      --folga-text: #93C5FD;
+      --folga-bg: #122033;
+      --folga-border: #1E3A5F;
+      --inactive-bg: #221C1C;
+      --inactive-text: #D1A3A3;
+
+      /* Data series */
+      --data-1: #FFC700;
+      --data-2: #22C55E;
+      --data-3: #60A5FA;
+      --data-4: #F59E0B;
+      --data-context: #6E6E6E;
+
+      /* Focus */
+      --focus: #FFC700;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape (Carbon crisp geometry) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Effects */
+      --shadow-1: 0 2px 8px rgb(0 0 0 / 0.45);
+      --shadow-2: 0 10px 28px rgb(0 0 0 / 0.65);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --backdrop-scrim: rgb(0 0 0 / 0.78);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .app-header {
+      position: static !important;
+      background-color: var(--surface-container-low);
+      border-bottom: var(--rule);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--indicator);
+      display: inline-block;
+    }
+
+    .brand-title strong {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .session-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+    }
+
+    .session-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .session-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .page-shell * { min-width: 0; }
+
+    .hidden { display: none !important; }
+
+    /* Carbon Layers & Typography */
+    .layer {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .layer-high {
+      background-color: var(--surface-container-high);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-title strong {
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-compact {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-elevated);
+      border-color: var(--primary);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--on-surface);
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-danger {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--surface-elevated);
+      border-color: var(--error);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Inputs & Fields */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .field-control {
+      height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      width: 100%;
+    }
+
+    .field-control:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .field-control:focus {
+      background-color: var(--surface-container-high);
+      border-bottom-color: var(--primary);
+      outline: none;
+    }
+
+    select.field-control {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .field-control {
+      padding-right: 3rem;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 44px;
+      width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .password-toggle:hover {
+      color: var(--primary);
+    }
+
+    /* Alert Strips */
+    .notice-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      border-left: 3px solid var(--primary);
+      font-size: 0.9375rem;
+    }
+
+    .notice-error {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      border-left: 3px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    .notice-positive {
+      background-color: var(--positive-bg);
+      border-color: var(--positive-border);
+      border-left: 3px solid var(--positive);
+      color: var(--on-surface);
+    }
+
+    .notice-warning {
+      background-color: var(--warning-bg);
+      border-color: var(--warning-border);
+      border-left: 3px solid var(--warning);
+      color: var(--on-surface);
+    }
+
+    /* Login Card */
+    .auth-wrapper {
+      max-width: 520px;
+      width: 100%;
+      margin: var(--space-xl) auto;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      border-bottom: var(--rule);
+      margin-bottom: var(--space-lg);
+    }
+
+    .auth-tab {
+      min-height: 48px;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .auth-tab:hover {
+      color: var(--on-surface);
+    }
+
+    .auth-tab.is-active {
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    .auth-form {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* KPI Tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-tile.is-key {
+      border-bottom: var(--indicator);
+    }
+
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Collaborator 7-Day Cards */
+    .week-toolbar {
+      display: grid;
+      grid-template-columns: auto auto auto minmax(160px, 1fr) minmax(200px, 1.3fr);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .week-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .day-card {
+      background-color: var(--surface-container);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      min-height: 175px;
+    }
+
+    .day-card.is-today {
+      border-color: var(--primary);
+      border-top: 3px solid var(--primary);
+    }
+
+    .day-card.is-work {
+      border-left: 3px solid var(--positive);
+    }
+
+    .day-card.is-folga {
+      border-left: 3px solid var(--folga-text);
+      background-color: var(--surface-container-low);
+    }
+
+    .day-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-xs);
+    }
+
+    .day-weekday {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .day-date {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      width: fit-content;
+    }
+
+    .status-work {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+
+    .status-folga {
+      background-color: var(--folga-bg);
+      color: var(--folga-text);
+      border-color: var(--folga-border);
+    }
+
+    .status-inactive {
+      background-color: var(--inactive-bg);
+      color: var(--inactive-text);
+      border-color: var(--error-border);
+    }
+
+    .status-gold {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .day-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.875rem;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .detail-key {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .detail-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* 52-Week Annual Mini-Map */
+    .year-weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(92px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+
+    .week-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 48px;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .week-chip:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .week-chip.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .week-chip-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .week-chip.is-selected .week-chip-num {
+      color: var(--primary);
+    }
+
+    .week-chip-dots {
+      display: flex;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .mini-dot {
+      height: 5px;
+      flex: 1;
+      border-radius: 1px;
+    }
+    .mini-dot.w { background-color: var(--positive); }
+    .mini-dot.f { background-color: var(--folga-text); opacity: 0.45; }
+
+    /* ADM Controls & Matrix */
+    .adm-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .sector-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .sector-tab {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .sector-tab:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-high);
+    }
+
+    .sector-tab.is-active {
+      color: var(--primary);
+      background-color: var(--surface-container-high);
+      border-bottom: var(--indicator);
+      font-weight: 600;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.5fr) minmax(150px, 0.8fr) minmax(180px, 1fr) minmax(190px, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Matrix Table */
+    .matrix-scroll {
+      overflow-x: auto;
+      border: var(--rule);
+      background-color: var(--surface-container-low);
+      max-height: 68vh;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+
+    .matrix-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.55rem 0.4rem;
+      border-bottom: 1px solid var(--outline);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .matrix-table thead th.sticky-col-1,
+    .matrix-table tbody td.sticky-col-1 {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background-color: var(--surface-container);
+      width: 44px;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .matrix-table thead th.sticky-col-2,
+    .matrix-table tbody td.sticky-col-2 {
+      position: sticky;
+      left: 44px;
+      z-index: 3;
+      background-color: var(--surface-container);
+      min-width: 245px;
+      text-align: left;
+      border-right: 1px solid var(--outline);
+    }
+
+    .matrix-table thead th.sticky-col-1,
+    .matrix-table thead th.sticky-col-2 {
+      z-index: 6;
+      background-color: var(--surface-container-high);
+    }
+
+    .matrix-table tbody tr {
+      border-bottom: var(--rule);
+    }
+
+    .matrix-table tbody tr:nth-child(even) td {
+      background-color: var(--surface-container-low);
+    }
+
+    .matrix-table tbody tr:nth-child(even) td.sticky-col-1,
+    .matrix-table tbody tr:nth-child(even) td.sticky-col-2 {
+      background-color: var(--surface-container);
+    }
+
+    .matrix-table tbody tr.is-inactive-row td {
+      opacity: 0.62;
+    }
+
+    .matrix-table tbody td {
+      padding: 0.4rem 0.35rem;
+      vertical-align: middle;
+    }
+
+    .collab-cell-name {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      line-height: 1.25;
+    }
+
+    .collab-cell-sub {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .mini-action-btn {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .mini-action-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .mini-action-btn.is-inactivate {
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+    .mini-action-btn.is-activate {
+      border-color: var(--positive-border);
+      color: var(--positive);
+    }
+
+    .day-cell-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-cell-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .cell-t {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+
+    .cell-shift {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--warning-border);
+    }
+
+    .cell-f {
+      background-color: var(--folga-bg);
+      color: var(--folga-text);
+      border-color: var(--folga-border);
+    }
+
+    .cell-edited {
+      box-shadow: inset 0 -2px 0 var(--primary);
+    }
+
+    /* Coverage Grid */
+    .coverage-scroll {
+      overflow-x: auto;
+      border: var(--rule);
+      background-color: var(--surface-container-low);
+    }
+
+    .coverage-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+    }
+
+    .coverage-table th,
+    .coverage-table td {
+      padding: 0.35rem 0.4rem;
+      border-bottom: var(--rule);
+      border-right: var(--rule);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .coverage-table th:first-child,
+    .coverage-table td:first-child {
+      position: sticky;
+      left: 0;
+      background-color: var(--surface-container-high);
+      text-align: left;
+      padding-left: var(--space-sm);
+      z-index: 2;
+      font-weight: 600;
+    }
+
+    .cov-ok { color: var(--positive); background-color: var(--positive-bg); }
+    .cov-gap { color: var(--error); background-color: var(--error-bg); font-weight: 700; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--backdrop-scrim);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .modal-card {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-2);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .modal-card-wide {
+      max-width: 760px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .modal-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .modal-close {
+      min-width: 40px;
+      min-height: 40px;
+      background: transparent;
+      border: var(--rule);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--outline);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dropzone:hover, .dropzone.is-dragover {
+      border-color: var(--primary);
+      background-color: var(--surface-container-high);
+    }
+
+    /* Audit & Logs */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .audit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .audit-list li {
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--rule);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .week-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .filter-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .layer {
+        padding: var(--space-md);
+      }
+      .week-toolbar,
+      .filter-row {
+        grid-template-columns: 1fr;
+      }
+      .matrix-table thead th.sticky-col-2,
+      .matrix-table tbody td.sticky-col-2 {
+        min-width: 175px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <h1 class="brand-title"><strong>LEMAR</strong> TRANSPORTES</h1>
+        <p class="brand-subtitle">Gestão de Escala Rotativa &middot; Plano RC03 (EC 141/2026)</p>
+      </div>
+      <div id="header-actions" class="header-actions hidden">
+        <div class="session-badge">
+          <div>
+            <div id="session-user-name" class="session-name">Usuário</div>
+            <div id="session-user-role" class="session-role">Perfil</div>
+          </div>
+        </div>
+        <button id="btn-open-adm-pw" type="button" class="btn btn-secondary btn-compact hidden" onclick="openAdmPasswordModal()">
+          <i data-lucide="key-round" width="16" height="16" aria-hidden="true"></i>
+          Alterar Senha ADM
+        </button>
+        <button type="button" class="btn btn-ghost btn-compact" onclick="handleLogout()">
+          <i data-lucide="log-out" width="16" height="16" aria-hidden="true"></i>
+          Sair
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- 1. AUTHENTICATION VIEW -->
+    <section id="auth-view" class="auth-wrapper">
+      <div class="layer">
+        <div class="section-head">
+          <div>
+            <p class="mono-label">Acesso ao Sistema</p>
+            <h2 class="section-title">Consulta de Escala <strong>Plano RC03</strong></h2>
+          </div>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Tipo de acesso">
+          <button id="tab-btn-collab" type="button" class="auth-tab is-active" role="tab" aria-selected="true" onclick="switchAuthTab('collab')">
+            <i data-lucide="user-check" width="16" height="16" aria-hidden="true"></i>
+            Colaborador
+          </button>
+          <button id="tab-btn-adm" type="button" class="auth-tab" role="tab" aria-selected="false" onclick="switchAuthTab('adm')">
+            <i data-lucide="shield" width="16" height="16" aria-hidden="true"></i>
+            Acesso ADM
+          </button>
+        </div>
+
+        <!-- Collaborator Login Form -->
+        <form id="form-collab-login" class="auth-form" onsubmit="submitCollabLogin(event)" novalidate>
+          <div class="field-group">
+            <label for="login-cpf" class="field-label">CPF do Colaborador</label>
+            <input id="login-cpf" type="text" inputmode="numeric" maxlength="14" class="field-control" autocomplete="username" oninput="handleCpfMask(this)">
+          </div>
+
+          <div class="field-group">
+            <label for="login-collab-pw" class="field-label">Senha (4 primeiros dígitos do CPF)</label>
+            <div class="password-wrap">
+              <input id="login-collab-pw" type="password" inputmode="numeric" maxlength="8" class="field-control" autocomplete="current-password">
+              <button type="button" class="password-toggle" aria-label="Mostrar ou ocultar senha" onclick="togglePasswordVisibility('login-collab-pw')">
+                <i data-lucide="eye" width="16" height="16" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="collab-login-error" class="notice-strip notice-error hidden" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+            Entrar na Minha Escala
+          </button>
+        </form>
+
+        <!-- ADM Login Form -->
+        <form id="form-adm-login" class="auth-form hidden" onsubmit="submitAdmLogin(event)" novalidate>
+          <div class="field-group">
+            <label for="login-adm-user" class="field-label">Usuário Administrativo</label>
+            <input id="login-adm-user" type="text" class="field-control" autocomplete="username">
+          </div>
+
+          <div class="field-group">
+            <label for="login-adm-pw" class="field-label">Senha Administrativa</label>
+            <div class="password-wrap">
+              <input id="login-adm-pw" type="password" class="field-control" autocomplete="current-password">
+              <button type="button" class="password-toggle" aria-label="Mostrar ou ocultar senha" onclick="togglePasswordVisibility('login-adm-pw')">
+                <i data-lucide="eye" width="16" height="16" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="adm-login-error" class="notice-strip notice-error hidden" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="lock-open" width="18" height="18" aria-hidden="true"></i>
+            Acessar Painel ADM
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. COLLABORATOR SCHEDULE VIEW (52 WEEKS / 12 MONTHS) -->
+    <section id="collab-view" class="hidden" style="display: grid; gap: var(--space-lg);">
+      <div class="kpi-grid" id="collab-kpi-grid"></div>
+
+      <div class="layer">
+        <div class="section-head">
+          <div>
+            <p class="mono-label">Escala Individual &middot; Ano 2026 (52 Semanas)</p>
+            <h2 id="collab-week-heading" class="section-title">Semana <strong>48</strong></h2>
+          </div>
+          <div id="collab-week-summary" class="mono-label"></div>
+        </div>
+
+        <div class="week-toolbar" style="margin-bottom: var(--space-lg);">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="shiftCollabWeek(-1)">
+            <i data-lucide="chevron-left" width="16" height="16" aria-hidden="true"></i>
+            Semana Anterior
+          </button>
+          <button type="button" class="btn btn-primary btn-compact" onclick="goCurrentCollabWeek()">
+            Semana Atual
+          </button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="shiftCollabWeek(1)">
+            Próxima Semana
+            <i data-lucide="chevron-right" width="16" height="16" aria-hidden="true"></i>
+          </button>
+          <div class="field-group">
+            <label for="collab-month-select" class="field-label">Ir para Mês</label>
+            <select id="collab-month-select" class="field-control" onchange="jumpCollabByMonth(this.value)"></select>
+          </div>
+          <div class="field-group">
+            <label for="collab-week-select" class="field-label">Semana do Calendário (1–52)</label>
+            <select id="collab-week-select" class="field-control" onchange="selectCollabWeek(this.value)"></select>
+          </div>
+        </div>
+
+        <div id="collab-days-grid" class="week-cards-grid"></div>
+      </div>
+
+      <div class="layer">
+        <div class="section-head">
+          <div>
+            <p class="mono-label">Visão Anual Consolidada</p>
+            <h3 class="section-title">Todas as <strong>52 Semanas</strong> de 2026</h3>
+          </div>
+          <p class="mono-label">Clique em qualquer semana para detalhar</p>
+        </div>
+        <div id="collab-year-strip" class="year-weeks-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. ADMINISTRATIVE PANEL (Acesso ADM) -->
+    <section id="adm-view" class="hidden" style="display: grid; gap: var(--space-lg);">
+      <div id="adm-kpi-grid" class="kpi-grid"></div>
+
+      <div id="adm-feedback-banner" class="notice-strip notice-positive hidden" role="status"></div>
+
+      <!-- Coverage Bar for 70 Fleet Drivers -->
+      <div class="layer">
+        <div class="section-head">
+          <div>
+            <p class="mono-label">Monitoramento de Curva &middot; Tabelas 2 e 3 (304 Saídas/Semana)</p>
+            <h2 class="section-title">Cobertura Diária da <strong>Frota de Motoristas</strong></h2>
+          </div>
+          <div id="adm-coverage-badge" class="status-pill status-work">100% COBERTURA</div>
+        </div>
+        <div id="adm-coverage-container" class="coverage-scroll"></div>
+      </div>
+
+      <!-- Main Matrix Panel -->
+      <div class="layer">
+        <div class="adm-top-bar" style="margin-bottom: var(--space-md);">
+          <div>
+            <p class="mono-label">Matriz Rotativa 42 Dias &amp; Escala Operativa</p>
+            <h2 class="section-title">Quadro Geral <strong>Plano RC03</strong></h2>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary btn-compact" onclick="openUploadModal()">
+              <i data-lucide="file-spreadsheet" width="16" height="16" aria-hidden="true"></i>
+              Importar Excel (.xlsx / .csv)
+            </button>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="exportScheduleCsv()">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              Exportar Planilha (.csv)
+            </button>
+          </div>
+        </div>
+
+        <div class="sector-tabs" id="adm-sector-tabs" style="margin-bottom: var(--space-md);"></div>
+
+        <div class="filter-row" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label for="adm-search" class="field-label">Buscar Colaborador, CPF ou Placa</label>
+            <input id="adm-search" type="text" class="field-control" oninput="setAdmSearch(this.value)">
+          </div>
+          <div class="field-group">
+            <label for="adm-status-filter" class="field-label">Status Cadastral</label>
+            <select id="adm-status-filter" class="field-control" onchange="setAdmStatusFilter(this.value)">
+              <option value="all">Todos (Ativos e Inativos)</option>
+              <option value="Ativo">Somente Ativos</option>
+              <option value="Inativo">Somente Inativos</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="adm-cycle-filter" class="field-label">Recorte do Ciclo (42 Dias)</label>
+            <select id="adm-cycle-filter" class="field-control" onchange="setAdmCycleFilter(this.value)">
+              <option value="all">Ciclo Completo (S1 a S6 — 42 Dias)</option>
+              <option value="0">Semana 1 (S1-DOM a S1-SÁB)</option>
+              <option value="1">Semana 2 (S2-DOM a S2-SÁB)</option>
+              <option value="2">Semana 3 (S3-DOM a S3-SÁB)</option>
+              <option value="3">Semana 4 (S4-DOM a S4-SÁB)</option>
+              <option value="4">Semana 5 (S5-DOM a S5-SÁB)</option>
+              <option value="5">Semana 6 (S6-DOM a S6-SÁB)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="adm-turma-filter" class="field-label">Filtrar Turma / Turno</label>
+            <select id="adm-turma-filter" class="field-control" onchange="setAdmTurmaFilter(this.value)">
+              <option value="all">Todas as Turmas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="notice-strip" style="margin-bottom: var(--space-md);">
+          <i data-lucide="mouse-pointer-click" width="18" height="18" aria-hidden="true" style="flex-shrink: 0; color: var(--primary);"></i>
+          <span><strong>Ajuste Pontual de Escala:</strong> Clique sobre qualquer célula de dia (TRABALHO ou FOLGA) na matriz abaixo para abrir a confirmação de alteração pontual.</span>
+        </div>
+
+        <div id="adm-matrix-scroll" class="matrix-scroll"></div>
+      </div>
+
+      <!-- Operational & Legal Compliance Audit + Rotation Freed Slots -->
+      <div class="layer">
+        <div class="section-head">
+          <div>
+            <p class="mono-label">Conformidade Trabalhista (EC 141/2026) &amp; Cobertura Automática</p>
+            <h3 class="section-title">Auditoria de Regras &amp; <strong>Vagas Liberadas</strong></h3>
+          </div>
+        </div>
+        <div id="adm-audit-grid" class="audit-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: EXPLICIT POINT ADJUSTMENT CONFIRMATION -->
+  <div id="adjust-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adjust-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="mono-label">Ajuste Pontual de Escala</p>
+          <h3 id="adjust-modal-title" class="modal-title">Confirmar Alteração</h3>
+        </div>
+        <button type="button" class="modal-close" aria-label="Fechar modal" onclick="closeAdjustModal()">
+          <i data-lucide="x" width="18" height="18" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="adjust-modal-meta" class="layer-high" style="display: grid; gap: var(--space-xs);"></div>
+
+      <div id="adjust-modal-question" class="notice-strip" style="font-weight: 600;"></div>
+
+      <div id="adjust-modal-legal" class="notice-strip"></div>
+
+      <div class="field-group">
+        <label for="adjust-reason" class="field-label">Observação Operacional (Opcional)</label>
+        <input id="adjust-reason" type="text" class="field-control" maxlength="120">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-compact" onclick="closeAdjustModal()">Cancelar</button>
+        <button id="btn-confirm-adjust" type="button" class="btn btn-primary btn-compact" onclick="confirmDayAdjustment()">Confirmar Alteração</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INACTIVATE / REACTIVATE COLLABORATOR -->
+  <div id="status-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="status-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="mono-label">Controle de Efetivo</p>
+          <h3 id="status-modal-title" class="modal-title">Alterar Status do Colaborador</h3>
+        </div>
+        <button type="button" class="modal-close" aria-label="Fechar modal" onclick="closeStatusModal()">
+          <i data-lucide="x" width="18" height="18" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="status-modal-body" style="display: grid; gap: var(--space-sm);"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-compact" onclick="closeStatusModal()">Cancelar</button>
+        <button id="btn-confirm-status" type="button" class="btn btn-primary btn-compact" onclick="confirmToggleStatus()">Confirmar Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EXCEL MASS UPLOAD (.xlsx / .csv) -->
+  <div id="upload-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <p class="mono-label">Atualização em Massa por CPF (Upsert)</p>
+          <h3 id="upload-modal-title" class="modal-title">Importar Planilha (.xlsx ou .csv)</h3>
+        </div>
+        <button type="button" class="modal-close" aria-label="Fechar modal" onclick="closeUploadModal()">
+          <i data-lucide="x" width="18" height="18" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="layer-high" style="display: grid; gap: var(--space-xs); font-size: 0.875rem;">
+        <div class="mono-label">Colunas aceitas (cabeçalho flexível)</div>
+        <div><code>CPF</code> (obrigatório), <code>Nome</code>, <code>Setor</code>, <code>Placa</code>, <code>Apresentacao</code>, <code>Saida</code>, <code>Turma</code>, <code>Horario</code>, <code>Status</code> (Ativo/Inativo) e colunas opcionais de ciclo <code>S1-DOM</code> até <code>S6-SÁB</code>.</div>
+      </div>
+
+      <label for="upload-file-input" id="upload-dropzone" class="dropzone" ondragover="handleUploadDragOver(event)" ondragleave="handleUploadDragLeave(event)" ondrop="handleUploadDrop(event)">
+        <i data-lucide="upload-cloud" width="28" height="28" aria-hidden="true" style="color: var(--primary);"></i>
+        <strong>Clique para selecionar arquivo .xlsx ou .csv</strong>
+        <span class="mono-label">ou arraste a planilha para esta área</span>
+        <input id="upload-file-input" type="file" accept=".xlsx,.csv,.txt" class="hidden" onchange="handleUploadFileSelect(this.files)">
+      </label>
+
+      <div id="upload-preview-box" class="hidden" style="display: grid; gap: var(--space-sm);"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-compact" onclick="exportScheduleCsv()">Baixar Modelo (.csv)</button>
+        <button type="button" class="btn btn-ghost btn-compact" onclick="closeUploadModal()">Fechar</button>
+        <button id="btn-apply-upload" type="button" class="btn btn-primary btn-compact hidden" onclick="applyMassUpload()">Aplicar Atualização por CPF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CHANGE ADM PASSWORD -->
+  <div id="adm-pw-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adm-pw-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="mono-label">Segurança Administrativa</p>
+          <h3 id="adm-pw-modal-title" class="modal-title">Alterar Senha ADM</h3>
+        </div>
+        <button type="button" class="modal-close" aria-label="Fechar modal" onclick="closeAdmPasswordModal()">
+          <i data-lucide="x" width="18" height="18" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="form-change-adm-pw" class="auth-form" onsubmit="submitChangeAdmPassword(event)" novalidate>
+        <div class="field-group">
+          <label for="adm-pw-current" class="field-label">Senha Atual</label>
+          <input id="adm-pw-current" type="password" class="field-control" autocomplete="current-password">
+        </div>
+        <div class="field-group">
+          <label for="adm-pw-new" class="field-label">Nova Senha (mínimo 6 caracteres)</label>
+          <input id="adm-pw-new" type="password" class="field-control" autocomplete="new-password">
+        </div>
+        <div class="field-group">
+          <label for="adm-pw-confirm" class="field-label">Confirmar Nova Senha</label>
+          <input id="adm-pw-confirm" type="password" class="field-control" autocomplete="new-password">
+        </div>
+
+        <div id="adm-pw-error" class="notice-strip notice-error hidden" role="alert"></div>
+        <div id="adm-pw-success" class="notice-strip notice-positive hidden" role="status"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="closeAdmPasswordModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-compact">Salvar Nova Senha</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & SOURCE DATA (PLANO RC03 — 88 COLABORADORES)
+    // =========================================================================
+    const DAILY_REQUIRED_DEPARTURES = [23, 30, 47, 51, 52, 52, 49]; // DOM..SAB (304/semana)
+    const WEEKDAY_LABELS = [`DOM`, `SEG`, `TER`, `QUA`, `QUI`, `SEX`, `SÁB`];
+    const MONTH_NAMES = [
+      `Janeiro`, `Fevereiro`, `Março`, `Abril`, `Maio`, `Junho`,
+      `Julho`, `Agosto`, `Setembro`, `Outubro`, `Novembro`, `Dezembro`
+    ];
+    const CYCLE_HEADERS = [];
+    for (let w = 1; w <= 6; w++) {
+      for (let d = 0; d < 7; d++) {
+        CYCLE_HEADERS.push(`S${w}-${WEEKDAY_LABELS[d]}`);
+      }
+    }
+
+    // Valid Brazilian CPF deterministic generator (ensures exact check-digits for all 88 seed rows)
+    function makeValidCpf(seedNum) {
+      const baseNum = 100000000 + (seedNum * 137913) % 899999999;
+      const digits = String(baseNum).padStart(9, `0`).split(``).map(Number);
+      if (digits.every(function (d) { return d === digits[0]; })) {
+        digits[8] = (digits[8] + 1) % 10;
+      }
+      let sum1 = 0;
+      for (let i = 0; i < 9; i++) sum1 += digits[i] * (10 - i);
+      let d1 = 11 - (sum1 % 11);
+      if (d1 >= 10) d1 = 0;
+      digits.push(d1);
+
+      let sum2 = 0;
+      for (let i = 0; i < 10; i++) sum2 += digits[i] * (11 - i);
+      let d2 = 11 - (sum2 % 11);
+      if (d2 >= 10) d2 = 0;
+      digits.push(d2);
+      return digits.join(``);
+    }
+
+    // Raw 70 Fleet Drivers from Plano RC03 - 1. Motoristas (5x2 Rotativa)
+    const RAW_DRIVERS = [
+      [1, `JOSE VANES DE LIMA SILVA`, `SXK8F40`, `04:00`, `05:30`, `Turma A`, `FFTTTTT FTFTTTT TFFTTTT FFTTTTT FTTTTFT FFTTTTT`],
+      [2, `JACKSON FELIX DO NASCIMENTO`, `SXK8F50`, `04:00`, `05:30`, `Turma B`, `TTTFFTT FTTTTFT FTTTFTT TFTTTTF FTFTTTT TFFTTTT`],
+      [3, `NOVO MOTORISTA 5X2 01`, `RODÍZIO`, `04:00`, `05:30`, `Turma C`, `FTFTTTT FTFTTTT TFTTTFT TTFTTTF TFTTFTT FFTTTTT`],
+      [4, `ADELINO PRADO FERREIRA`, `SXK8F60`, `05:00`, `06:30`, `Turma C`, `FFTTTTT FFTTTTT FTTTTFT FTTTTTF TTFFTTT TTFTTTF`],
+      [5, `JOSENILDO PEREIRA BERNADINO`, `SXK6C10`, `05:00`, `06:30`, `Turma D`, `FTTTTTF TTTTFTF FTFTTTT FTFTTTT FTTTTTF TFTTTTF`],
+      [6, `GILBERTO RAMOS DA SILVA`, `SXW2F81`, `05:00`, `06:30`, `Turma E`, `TFFTTTT FTFTTTT TFTTTTF TTFTTFT TTFTTTF TTTFTFT`],
+      [7, `JOSE NIVALDO FERREIRA SOARES`, `SXK6C30`, `05:00`, `06:30`, `Turma F`, `TTTFTTF TTTTFFT FTTTFTT TFTTTFT FTFTTTT TFTTTFT`],
+      [8, `NOVO MOTORISTA 5X2 02`, `RODÍZIO`, `05:00`, `06:30`, `Turma D`, `TFTFTTT TFTTTFT TTFTTTF FTTTTFT TFTTTFT FFTTTTT`],
+      [9, `EDICARLOS DA PAIXAO CONCEICAO`, `SXK6B30`, `06:00`, `07:30`, `Turma G`, `FTTTTFT TFFTTTT TFTFTTT FTFTTTT FTTTTFT TTFFTTT`],
+      [10, `SILVESTRE SILVA DE JESUS`, `SXK6B80`, `06:00`, `07:30`, `Turma A`, `TFTTTTF FTTTTFT FFTTTTT FTTTTFT TFTTTFT FFTTTTT`],
+      [11, `MARCIO RICARDO GOMES DINIZ`, `UOH4F31`, `06:00`, `07:30`, `Turma B`, `TTTFFTT FTTTTFT TTTFFTT FTFTTTT FTTTTFT FTTTTFT`],
+      [12, `DANIEL MEDEIROS`, `SXK6C70`, `06:00`, `07:30`, `Turma C`, `FFTTTTT FFTTTTT FTFTTTT FFTTTTT FTFTTTT FTTTFTT`],
+      [13, `NOVO MOTORISTA 5X2 03`, `RODÍZIO`, `06:00`, `07:30`, `Turma E`, `FTTTTTF FTTTTFT TFTTTFT TFTTTTF FFTTTTT FTTTTFT`],
+      [14, `VINNYCIUS AUGUSTO DA SILVA`, `TMD8H24`, `07:00`, `08:30`, `Turma D`, `FTTTTFT TTTTFTF TTFTFTT FTTTTTF TTTTTFF TFTTTFT`],
+      [15, `PAULO ROBERTO DAS DORES`, `SXK8I20`, `07:00`, `08:30`, `Turma E`, `FFTTTTT FTTTFTT TTTFTFF FFTTTTT FFTTTTT FTFTTTT`],
+      [16, `ROGERIO FELIX DA SILVA`, `SXS3D59`, `07:00`, `08:30`, `Turma F`, `FTTTFTT FTTTTTF FTTTTTF FFTTTTT FFTTTTT FFTTTTT`],
+      [17, `EMILIO PINTO DE ALMEIDA NETO`, `SXK6C80`, `07:00`, `08:30`, `Turma G`, `FTTTTFT TFTFTTT TFTTTTF TFFTTTT TFTTTTF TTTFTFT`],
+      [18, `NOVO MOTORISTA 5X2 04`, `RODÍZIO`, `07:00`, `08:30`, `Turma F`, `TTTTFFT TTTTFFT FFTTTTT FTTTTFT TFTTTTF TFFTTTT`],
+      [19, `ALEX SANDRO SILVA DE LIMA`, `SXK8E70`, `08:00`, `09:30`, `Turma A`, `FTTTTFT FFTTTTT FTFTTTT TFTTTTF TFTTFTT TTTFTTF`],
+      [20, `VALDIMAR DA ROCHA BRANDAO`, `SXS3D19`, `08:00`, `09:30`, `Turma B`, `TFFTTTT TFTTTTF TTTFFTT TTFTFTT FTFTTTT TFTTFTT`],
+      [21, `EMERSON DA SILVA REZENDE`, `SXK6C90`, `08:00`, `09:30`, `Turma C`, `FTTFTTT FTTTFTT FTTTTTF TTFTTFT TFFTTTT FTTTTTF`],
+      [22, `NOVO MOTORISTA 5X2 05`, `RODÍZIO`, `08:00`, `09:30`, `Turma G`, `FFTTTTT FTTTFTT FTTTFTT TTTFTTF TFTTTFT TTFTTFT`],
+      [23, `JOSE NILDO DA SILVA`, `SXK6C50`, `09:00`, `10:30`, `Turma D`, `TFTFTTT TTFTFTT TTTFTTF TTFTFTT TTFTFTT FTTTTTF`],
+      [24, `CLAUDIO ALVES DANTAS`, `UOM5A64`, `09:00`, `10:30`, `Turma E`, `TFTTTFT TFFTTTT TFTFTTT FTFTTTT FTTFTTT TFTTFTT`],
+      [25, `GESIEL DE SOUZA`, `SXK6B70`, `09:00`, `10:30`, `Turma F`, `FTTFTTT FTTTTFT TFTTFTT FTTTTFT TTTFTFT TTFTTFT`],
+      [26, `CARLOS ROSA DOS SANTOS`, `SXK6C20`, `09:00`, `10:30`, `Turma G`, `TTFFTTT FTTFTTT FTTTTTF FFFTTTT FTTFTTT TFTTTTF`],
+      [27, `NOVO MOTORISTA 5X2 06`, `RODÍZIO`, `09:00`, `10:30`, `Turma A`, `FFTTTTT FTTFTTT TFTTTFT FTTTTFT TTTFFTT TFTTTTF`],
+      [28, `EDIMILSON BEZERRA RIBEIRO`, `SXK6C60`, `10:00`, `11:30`, `Turma A`, `FTTTTTF TFTFTTT TTFTTFT FFTTTTT FTFTTTT FTTTFTT`],
+      [29, `MICAEL DE JESUS SANTOS`, `SXK6C40`, `10:00`, `11:30`, `Turma B`, `FFTTTTT FTFTTTT FTTTFTT TFTTTTF TFTTTFT TTFTTTF`],
+      [30, `EDILSON CONCEICAO DA ROCHA`, `SXS3D29`, `10:00`, `11:30`, `Turma C`, `FTTFTTT FTFTTTT FTTFTTT FTFTTTT FTTTFTT TTTFFTT`],
+      [31, `DAVID LUIZ DE ALMEIDA JUNIOR`, `SXK6B40`, `10:00`, `11:30`, `Turma D`, `FTTTFTT TFTTTFT TFTTTFT TTTTFFT FTTTTTF FTFTTTT`],
+      [32, `NOVO MOTORISTA 5X2 07`, `RODÍZIO`, `10:00`, `11:30`, `Turma B`, `TTFTTFT FTFTTTT TFTTTTF TTTTFTF FTTFTTT FTTTFTT`],
+      [33, `THIAGO TADEU DO NASCIMENTO`, `SXK6C10`, `11:00`, `12:30`, `Turma E`, `TTFFTTT FFTTTTT FTTTFTT TTFFTTT TFTFTTT TTFTTTF`],
+      [34, `ISRAEL MATIAS MARTINS`, `SXK6B30`, `11:00`, `12:30`, `Turma F`, `TFFTTTT TFTTTTF FTTTTFT TTTFFTT FTFTTTT FTTTTTF`],
+      [35, `BRUNO FRANCISCO DOS SANTOS`, `SXK6B50`, `11:00`, `12:30`, `Turma G`, `TFTTTTF FFTTTTT FTFTTTT FFTTTTT FTTTTTF FTTTFTT`],
+      [36, `DIEGO FRANCISCO ARROYO DA SILVA`, `SXK6B90`, `11:00`, `12:30`, `Turma A`, `FTFTTTT FFTTTTT FTTFTTT TFTFTTT FTTFTTT FTTFTTT`],
+      [37, `NOVO MOTORISTA 5X2 08`, `RODÍZIO`, `11:00`, `12:30`, `Turma C`, `TFTTTFT FTTTFTT TTFFTTT FFTTTTT FFTTTTT FTTTTTF`],
+      [38, `FABRICIO ALVES AUDE`, `SXS3C99`, `12:00`, `13:30`, `Turma B`, `TTFTFTT FTTFTTT TFTTFTT TFTTFTT TFTTTFT FTTFTTT`],
+      [39, `RICARDO PIERINI TRONCOSO`, `SXQ3A09`, `12:00`, `13:30`, `Turma C`, `FTTFTTT TFTTTTF TTFTTFT TTTTFTF TFFTTTT FTTFTTT`],
+      [40, `REINALDO CAVALCANTE MORAIS`, `SXK6C50`, `12:00`, `13:30`, `Turma D`, `FTTTFTT TTFFTTT TTFTTTF TTTFTTF TTTTTFF FTTTTTF`],
+      [41, `NOVO MOTORISTA 5X2 09`, `RODÍZIO`, `12:00`, `13:30`, `Turma D`, `TTTFTTF FTFTTTT FTTTFTT TFTTFTT FTTTTFT TTTFFTT`],
+      [42, `JOZI CLECIO CAVALCANTE BARROS`, `TMD8H24`, `13:00`, `14:30`, `Turma E`, `FTTTTFT TTFTFFT FTFTTTT FTTFTTT FTTTTFT TFTTFTT`],
+      [43, `MARCELO BARRETO MORAIS`, `SXS3D19`, `13:00`, `14:30`, `Turma F`, `TFFTTTT TFTFTTT TFTTFTT FTTTFTT FTTTTTF FTTTTTF`],
+      [44, `RAMON PEREIRA FELIX`, `SXK8F50`, `13:00`, `14:30`, `Turma G`, `TTTTFTF TTFFTTT TTFTTFT TTTFFTT FTTTTTF TFTTTFT`],
+      [45, `MARCELO MARQUES GOULART`, `BACKUP`, `13:00`, `14:30`, `Turma A`, `FTTTTTF FTTTTFT TFFTTTT FTTFTTT TFFTTTT TFTTTTF`],
+      [46, `NOVO MOTORISTA 5X2 10`, `RODÍZIO`, `13:00`, `14:30`, `Turma E`, `FTFTTTT TFTFTTT FTTFTTT FTTTTFT TTTFFTT FTTFTTT`],
+      [47, `NOVO MOTORISTA 5X2 10`, `RODÍZIO`, `13:00`, `14:30`, `Turma E`, `FTFTTTT TFTFTTT FTTFTTT FTTTTFT TTTFFTT FTTFTTT`],
+      [48, `NOVO MOTORISTA 5X2 10`, `RODÍZIO`, `13:00`, `14:30`, `Turma E`, `FTFTTTT TFTFTTT FTTFTTT FTTTTFT TTTFFTT FTTFTTT`],
+      [49, `FLAVIO DOS SANTOS CARNEIRO`, `SXK6B80`, `14:00`, `15:30`, `Turma B`, `TTTFTTF TFTTTTF FTTTFTT FTTTFTT FTTTTFT FFTTTTT`],
+      [50, `JOSE CARLOS DOS SANTOS BRAZ DE MACEDO`, `SXK8I20`, `14:00`, `15:30`, `Turma C`, `TTTFFTT FTFTTTT TFTTTTF TTTTFTF TTFTTFT TTTTFTF`],
+      [51, `SAULO TASSIO MIGUEL`, `SXS3C99`, `14:00`, `15:30`, `Turma D`, `TTTTFFT TTTTFFT TTTFTTF TFTTFTT FTTFTTT FFTTTTT`],
+      [52, `ANDERSON FERREIRA SPARVOLI`, `BACKUP`, `14:00`, `15:30`, `Turma E`, `FTTTFTT FFTTTTT FFTTTTT FTTTFTT TTFFTTT FTFTTTT`],
+      [53, `APARECIDO TATTER`, `SXK8F60`, `15:00`, `16:30`, `Turma F`, `TFTTFTT TFTFTTT FTTTTFT TTTFTTF TFFTTTT FFTTTTT`],
+      [54, `THOMAZ MACHADO GOMES DE SENA`, `SXK8E70`, `15:00`, `16:30`, `Turma G`, `TFTTFTT FTTTTTF FTTTTFT FFTTTTT FTFTTTT TFTTTTF`],
+      [55, `ROBERTO BAZOLLI DA COSTA`, `SXS3D59`, `15:00`, `16:30`, `Turma A`, `FTTFTTT TFTTTFT TFTTTTF FTTTTFT TTTFTTF FTTTFTT`],
+      [56, `IVANILDO CORDEIRO DE ARAUJO`, `SXK6C80`, `15:00`, `16:30`, `Turma B`, `FFTTTTT FTTTTTF TTTFTFT FTTTTTF TTFTFTT FTTTTFT`],
+      [57, `JOSE EUDES NEVES LEITE`, `SXK8F40`, `16:00`, `17:30`, `Turma C`, `FTTTTFT TFFTTTT FTTTTTF TTTFFTT TFTFTTT FTTFTTT`],
+      [58, `THIAGO DE OLIVEIRA SOUZA`, `SXK6B50`, `16:00`, `17:30`, `Turma D`, `FTTTTTF TFTFTTT TTFTTTF TFTFTTT TFTTTTF FTFTTTT`],
+      [59, `ALEXSANDER SANTOS`, `SXK6C70`, `16:00`, `17:30`, `Turma E`, `FFTTTTT FFTTTTT FTFTTTT FTTTTTF FTTTTFT FTTFTTT`],
+      [60, `ANDRE ANTONIO ANSELMO FILHO`, `SXK6C30`, `16:00`, `17:30`, `Turma F`, `TTTTFTF FTFTTTT FTTFTTT TTFTFTF TTFTFFT FFTTTTT`],
+      [61, `JANIEL FONSECA DE ALMEIDA`, `UOH4F31`, `17:00`, `18:30`, `Turma G`, `TTFFTTT FTTFTTT TTFFTTT TFTTTFT TFTFTTT FTTFTTT`],
+      [62, `KLEBERSON NEI MACHADO OLIVEIRA`, `UOM5A64`, `17:00`, `18:30`, `Turma A`, `TFTTTFT TTFFTTT FTTTTTF TFTFTTT FTFTTTT FFTTTTT`],
+      [63, `JOSE PEREIRA DE ARAUJO`, `SXK6C20`, `17:00`, `18:30`, `Turma B`, `TTTTTFF TTTTFFT FTTTFTT TTTFTFT FTFTTTT FTTTTFT`],
+      [64, `CASSIO OLIVEIRA DA SILVA`, `SXK6C90`, `17:00`, `18:30`, `Turma C`, `FFTTTTT FTTTFTT TFFTTTT FTFTTTT FTTTFTT FTTTFTT`],
+      [65, `ALEXANDRE OZIDIA`, `SXK6C60`, `18:00`, `19:30`, `Turma D`, `FTTTFTT FFTTTTT FTTTTFT FFTTTTT FTTFTTT FFTTTTT`],
+      [66, `ALEX DOS SANTOS PEREIRA`, `SXK6B90`, `18:00`, `19:30`, `Turma E`, `TFTTTFT TTTTFFT FFTTTTT FTTTFTT FTTTFTT TFFTTTT`],
+      [67, `DIEGO REIS DOS ANJOS`, `SXK6C40`, `18:00`, `19:30`, `Turma F`, `FFTTTTT FFTTTTT FTTTFTT FTTTTTF FFFTTTT FTFTTTT`],
+      [68, `EDSON APARECIDO PEREIRA DA SILVA`, `SXS3D29`, `18:00`, `19:30`, `Turma G`, `TFTFTTT TTFTFFT TTFTTTF TFFTTTT FTTTFTT FTTTTFT`],
+      [69, `FELIPE PAULINO DA SILVA BARROS`, `SXK6C50`, `19:00`, `20:30`, `Turma A`, `TFTTTFT TFTTTTF TFTTFTT FTTTTTF TTFTTTF TTFFTTT`],
+      [70, `MARCELO SANTOS MORAES HASSE`, `SXK6B70`, `19:00`, `20:30`, `Turma B`, `TFTTTTF FFTTTTT FTTTTTF TTFTTFT FTTTTTF FTTTTFT`]
+    ];
+
+    // Raw 18 Operative / ADM Staff from Plano RC03 (2A, 2B, 3A, 3B)
+    const RAW_OPERATIVE = [
+      // 2A. Analistas ADM (5x2)
+      [1, `WESLEY VIEIRA ALVES`, `Analista ADM`, `FIXO`, `Turno Manhã (FIXO)`, `05:00 às 14:24`, `Titular Atual`, `FFMMMMM FMMMMMF MFMMMFM MMMMFFM MMMFFMM MMFFMMM`],
+      [2, `CAMILA VITORIA ALVES FERREIRA`, `Analista ADM`, `FIXO`, `Turno Tarde (FIXO)`, `12:36 às 22:00`, `Titular Atual`, `TTTTFFT TTTFFTT TTFFTTT TTFTTTF FFTTTTT FTTTTFT`],
+      [3, `NOVO ANALISTA ADM 5X2 01`, `Analista ADM`, `FOLGUISTA`, `Folguista Exclusivo`, `Conforme giro do Turno`, `Novo a Contratar`, `MMFRTTF MRFTTFM FMTTFMR FRTFMMT TTFMMFR TFMMRTF`],
+
+      // 2B. Analistas Torre de Controle (5x2)
+      [1, `GABRIEL ANDRADE DA SILVA`, `Analista Torre`, `FIXO`, `Turno Manhã (FIXO)`, `05:00 às 14:24`, `Titular Atual`, `FFMMMMM FMMMMMF MFMMMFM MMMMFFM MMMFFMM MMFFMMM`],
+      [2, `AZRAEL OLIVEIRA MANI`, `Analista Torre`, `FIXO`, `Turno Tarde (FIXO)`, `12:36 às 22:00`, `Titular Atual`, `TTTTFFT TTTFFTT TTFFTTT TTFTTTF FFTTTTT FTTTTFT`],
+      [3, `NOVO ANALISTA TORRE 5X2 01`, `Analista Torre`, `FOLGUISTA`, `Folguista Exclusivo`, `Conforme giro do Turno`, `Novo a Contratar`, `MMFRTTF MRFTTFM FMTTFMR FRTFMMT TTFMMFR TFMMRTF`],
+
+      // 3A. Líderes de Pátio (12x36)
+      [1, `MARIA JOSE VIEIRA EDUARDO`, `Líder de Pátio`, `FIXO`, `Diurno (Turma A)`, `06:00 às 18:00`, `Titular Atual`, `DFDFDFD FDFDFDF DFDFDFD FDFDFDF DFDFDFD FDFDFDF`],
+      [2, `NOVO LÍDER DE PÁTIO 01`, `Líder de Pátio`, `FIXO`, `Diurno (Turma B)`, `06:00 às 18:00`, `Novo a Contratar`, `FDFDFDF DFDFDFD FDFDFDF DFDFDFD FDFDFDF DFDFDFD`],
+      [3, `LUIZ FERNANDO SAMPAIO SOUZA`, `Líder de Pátio`, `FIXO`, `Noturno (Turma A)`, `18:00 às 06:00`, `Titular Atual`, `NFNFNFN FNFNFNF NFNFNFN FNFNFNF NFNFNFN FNFNFNF`],
+      [4, `NOVO LÍDER DE PÁTIO 02`, `Líder de Pátio`, `FIXO`, `Noturno (Turma B)`, `18:00 às 06:00`, `Novo a Contratar`, `FNFNFNF NFNFNFN FNFNFNF NFNFNFN FNFNFNF NFNFNFN`],
+
+      // 3B. Motoristas de Manobra (12x36)
+      [1, `ROGERIO ARAUJO DA SILVA`, `Motorista de Manobra`, `FIXO`, `Diurno (Turma A)`, `06:00 às 18:00`, `Titular Atual`, `DFDFDFD FDFDFDF DFDFDFD FDFDFDF DFDFDFD FDFDFDF`],
+      [2, `ROBERTO PEREIRA DE OLIVEIRA`, `Motorista de Manobra`, `FIXO`, `Diurno (Turma A)`, `06:00 às 18:00`, `Titular Atual`, `DFDFDFD FDFDFDF DFDFDFD FDFDFDF DFDFDFD FDFDFDF`],
+      [3, `PAULO ROBERTO CORDEIRO`, `Motorista de Manobra`, `FIXO`, `Diurno (Turma B)`, `06:00 às 18:00`, `Titular Atual`, `FDFDFDF DFDFDFD FDFDFDF DFDFDFD FDFDFDF DFDFDFD`],
+      [4, `ALEXANDRE LACOTIS DE FARIAS`, `Motorista de Manobra`, `FIXO`, `Diurno (Turma B)`, `06:00 às 18:00`, `Titular Atual`, `FDFDFDF DFDFDFD FDFDFDF DFDFDFD FDFDFDF DFDFDFD`],
+      [5, `ANDRE FELIPE BEZERRA FILHO`, `Motorista de Manobra`, `FIXO`, `Noturno (Turma A)`, `18:00 às 06:00`, `Titular Atual`, `NFNFNFN FNFNFNF NFNFNFN FNFNFNF NFNFNFN FNFNFNF`],
+      [6, `ALESSANDRO LIMA DE OLIVEIRA`, `Motorista de Manobra`, `FIXO`, `Noturno (Turma A)`, `18:00 às 06:00`, `Titular Atual`, `NFNFNFN FNFNFNF NFNFNFN FNFNFNF NFNFNFN FNFNFNF`],
+      [7, `DIRCEU MENDES PEREIRA`, `Motorista de Manobra`, `FIXO`, `Noturno (Turma B)`, `18:00 às 06:00`, `Titular Atual`, `FNFNFNF NFNFNFN FNFNFNF NFNFNFN FNFNFNF NFNFNFN`],
+      [8, `NOVO MANOBRISTA 12X36 01`, `Motorista de Manobra`, `FIXO`, `Noturno (Turma B)`, `18:00 às 06:00`, `Novo a Contratar`, `FNFNFNF NFNFNFN FNFNFNF NFNFNFN FNFNFNF NFNFNFN`]
+    ];
+
+    function buildInitialStaff() {
+      const list = [];
+      RAW_DRIVERS.forEach(function (row, idx) {
+        const cpf = makeValidCpf(idx + 1);
+        const days = row[6].replace(/\s+/g, ``).split(``);
+        list.push({
+          id: `DRV-${row[0]}`,
+          num: row[0],
+          cpf: cpf,
+          name: row[1],
+          sector: `Motorista de Frota`,
+          plate: row[2],
+          presentation: row[3],
+          departure: row[4],
+          turma: row[5],
+          shiftType: row[2] === `RODÍZIO` || row[2] === `BACKUP` ? `FOLGUISTA` : `FIXO`,
+          schedulePattern: `5x2 Rotativa`,
+          situation: row[1].indexOf(`NOVO`) === 0 ? `Novo a Contratar` : `Titular Atual`,
+          status: `Ativo`,
+          days: days,
+          editedIndices: []
+        });
+      });
+
+      RAW_OPERATIVE.forEach(function (row, idx) {
+        const cpf = makeValidCpf(100 + idx + 1);
+        const days = row[7].replace(/\s+/g, ``).split(``);
+        const is12x36 = row[2] === `Líder de Pátio` || row[2] === `Motorista de Manobra`;
+        list.push({
+          id: `OPR-${idx + 1}`,
+          num: row[0],
+          cpf: cpf,
+          name: row[1],
+          sector: row[2],
+          plate: ``,
+          presentation: row[5],
+          departure: ``,
+          turma: row[4],
+          shiftType: row[3],
+          schedulePattern: is12x36 ? `12x36 (24h)` : `5x2 (42h)`,
+          situation: row[6],
+          status: `Ativo`,
+          days: days,
+          editedIndices: []
+        });
+      });
+
+      return list;
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const DEFAULT_ADM_USER = `LEMAR TRANSPORTE`;
+    const DEFAULT_ADM_PW = `LEMAR2026`;
+    const TODAY_ISO = `2026-11-30`; // Current local date from context
+
+    let appState = {
+      admPassword: DEFAULT_ADM_PW,
+      session: null, // { type: 'adm' } or { type: 'collab', cpf: '...' }
+      staff: buildInitialStaff(),
+      adjustLogs: [],
+      freedSlots: []
+    };
+
+    // Ephemeral UI State
+    let uiState = {
+      authTab: `collab`,
+      collabWeek: 48, // 1..52 (2026-11-30 falls inside Semana 48)
+      admSector: `Todos`,
+      admSearch: ``,
+      admStatusFilter: `all`,
+      admCycleFilter: `all`,
+      admTurmaFilter: `all`,
+      pendingAdjust: null, // { staffId, dayIdx, currentCode, targetIsWork }
+      pendingStatus: null, // { staffId, nextStatus }
+      pendingUploadRows: null
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in non-host environments
+        }
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.staff) && saved.staff.length > 0) {
+            appState = {
+              admPassword: saved.admPassword || DEFAULT_ADM_PW,
+              session: saved.session || null,
+              staff: saved.staff,
+              adjustLogs: Array.isArray(saved.adjustLogs) ? saved.adjustLogs : [],
+              freedSlots: Array.isArray(saved.freedSlots) ? saved.freedSlots : []
+            };
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. CALENDAR (52 WEEKS OF 2026) & CPF UTILITIES
+    // =========================================================================
+    // Week 1 starts Sunday 2026-01-04 (covers all 52 weeks across 12 months of 2026)
+    const YEAR_START_SUNDAY = new Date(2026, 0, 4, 12, 0, 0);
+
+    function getWeekDates(weekNum) {
+      const start = new Date(YEAR_START_SUNDAY.getTime());
+      start.setDate(start.getDate() + (weekNum - 1) * 7);
+      const dates = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start.getTime());
+        d.setDate(d.getDate() + i);
+        dates.push(d);
+      }
+      return dates;
+    }
+
+    function formatDateBR(dateObj) {
+      const dd = String(dateObj.getDate()).padStart(2, `0`);
+      const mm = String(dateObj.getMonth() + 1).padStart(2, `0`);
+      const yyyy = dateObj.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function formatIsoDate(dateObj) {
+      const dd = String(dateObj.getDate()).padStart(2, `0`);
+      const mm = String(dateObj.getMonth() + 1).padStart(2, `0`);
+      const yyyy = dateObj.getFullYear();
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function getCycleIndexForDate(dateObj) {
+      const diffMs = dateObj.getTime() - YEAR_START_SUNDAY.getTime();
+      const diffDays = Math.round(diffMs / 86400000);
+      return ((diffDays % 42) + 42) % 42;
+    }
+
+    function getCurrentWeekNumber() {
+      const parts = TODAY_ISO.split(`-`).map(Number);
+      const today = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+      const diffDays = Math.floor((today.getTime() - YEAR_START_SUNDAY.getTime()) / 86400000);
+      const w = Math.floor(diffDays / 7) + 1;
+      return Math.min(52, Math.max(1, w));
+    }
+
+    function cleanCpf(val) {
+      return String(val || ``).replace(/\D/g, ``).slice(0, 11);
+    }
+
+    function formatCpf(digits) {
+      const d = cleanCpf(digits);
+      if (d.length !== 11) return digits;
+      return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9, 11)}`;
+    }
+
+    function isValidCpf(cpf) {
+      const d = cleanCpf(cpf);
+      if (d.length !== 11) return false;
+      if (/^(\d)\1{10}$/.test(d)) return false;
+      let sum = 0;
+      for (let i = 0; i < 9; i++) sum += Number(d[i]) * (10 - i);
+      let rev = 11 - (sum % 11);
+      if (rev >= 10) rev = 0;
+      if (rev !== Number(d[9])) return false;
+
+      sum = 0;
+      for (let i = 0; i < 10; i++) sum += Number(d[i]) * (11 - i);
+      rev = 11 - (sum % 11);
+      if (rev >= 10) rev = 0;
+      return rev === Number(d[10]);
+    }
+
+    function handleCpfMask(input) {
+      const raw = cleanCpf(input.value);
+      let masked = raw;
+      if (raw.length > 9) {
+        masked = `${raw.slice(0, 3)}.${raw.slice(3, 6)}.${raw.slice(6, 9)}-${raw.slice(9)}`;
+      } else if (raw.length > 6) {
+        masked = `${raw.slice(0, 3)}.${raw.slice(3, 6)}.${raw.slice(6)}`;
+      } else if (raw.length > 3) {
+        masked = `${raw.slice(0, 3)}.${raw.slice(3)}`;
+      }
+      input.value = masked;
+    }
+
+    function isWorkCode(code) {
+      return code !== `F`;
+    }
+
+    function getOperativeDayStart(person, code) {
+      if (person.sector === `Analista ADM` || person.sector === `Analista Torre`) {
+        if (code === `M`) return `05:00 às 14:24`;
+        if (code === `T`) return `12:36 às 22:00`;
+        if (code === `R`) return `08:00 às 17:24`;
+      }
+      return person.presentation;
+    }
+
+    // =========================================================================
+    // 4. LEGAL COMPLIANCE & AUTOMATIC COVERAGE ENGINE
+    // =========================================================================
+    function analyzePersonCompliance(person) {
+      const days = person.days;
+      const is12x36 = person.schedulePattern.indexOf(`12x36`) !== -1;
+
+      let maxConsecutive = 0;
+      let currentStreak = 0;
+      let badWeeks = [];
+      let sundayOffCount = 0;
+
+      // Check across two consecutive 42-day cycles (wrap-around) for transition compliance
+      for (let i = 0; i < 84; i++) {
+        const code = days[i % 42];
+        if (isWorkCode(code)) {
+          currentStreak++;
+          if (currentStreak > maxConsecutive) maxConsecutive = currentStreak;
+        } else {
+          currentStreak = 0;
+        }
+      }
+
+      for (let w = 0; w < 6; w++) {
+        let folgas = 0;
+        for (let d = 0; d < 7; d++) {
+          const code = days[w * 7 + d];
+          if (!isWorkCode(code)) {
+            folgas++;
+            if (d === 0) sundayOffCount++;
+          }
+        }
+        if (!is12x36 && folgas !== 2) {
+          badWeeks.push(`S${w + 1} (${folgas} folgas)`);
+        }
+      }
+
+      const maxAllowed = is12x36 ? 1 : 5;
+      const streakOk = maxConsecutive <= maxAllowed;
+      const weeklyOk = is12x36 ? true : badWeeks.length === 0;
+
+      return {
+        maxConsecutive: maxConsecutive,
+        maxAllowed: maxAllowed,
+        streakOk: streakOk,
+        weeklyOk: weeklyOk,
+        badWeeks: badWeeks,
+        sundayOffCount: sundayOffCount,
+        isCompliant: streakOk && weeklyOk
+      };
+    }
+
+    function computeDailyFleetCoverage() {
+      const activeDrivers = appState.staff.filter(function (p) {
+        return p.sector === `Motorista de Frota` && p.status === `Ativo`;
+      });
+      const counts = new Array(42).fill(0);
+      activeDrivers.forEach(function (drv) {
+        for (let i = 0; i < 42; i++) {
+          if (isWorkCode(drv.days[i])) counts[i]++;
+        }
+      });
+
+      const balances = [];
+      let totalGaps = 0;
+      for (let i = 0; i < 42; i++) {
+        const req = DAILY_REQUIRED_DEPARTURES[i % 7];
+        const bal = counts[i] - req;
+        if (bal < 0) totalGaps++;
+        balances.push({
+          dayIndex: i,
+          required: req,
+          scheduled: counts[i],
+          balance: bal
+        });
+      }
+      return { balances: balances, totalGaps: totalGaps, activeDriverCount: activeDrivers.length };
+    }
+
+    function autoRebalanceFleetCoverage() {
+      const cov = computeDailyFleetCoverage();
+      if (cov.totalGaps === 0) return 0;
+
+      let filledCount = 0;
+      const candidatePool = appState.staff.filter(function (p) {
+        return p.status === `Ativo` && p.sector === `Motorista de Frota`;
+      }).sort(function (a, b) {
+        const aIsReserve = (a.plate === `RODÍZIO` || a.plate === `BACKUP`) ? 0 : 1;
+        const bIsReserve = (b.plate === `RODÍZIO` || b.plate === `BACKUP`) ? 0 : 1;
+        return aIsReserve - bIsReserve;
+      });
+
+      for (let d = 0; d < 42; d++) {
+        let deficit = -cov.balances[d].balance;
+        if (deficit <= 0) continue;
+
+        const weekIdx = Math.floor(d / 7);
+        const weekStart = weekIdx * 7;
+
+        for (let k = 0; k < candidatePool.length && deficit > 0; k++) {
+          const cand = candidatePool[k];
+          if (isWorkCode(cand.days[d])) continue;
+
+          // Try swapping a work day from a surplus day in the same week to preserve 5x2 (2 folgas/week) & <= 5 consecutive
+          let swapped = false;
+          for (let offset = 0; offset < 7; offset++) {
+            const altDay = weekStart + offset;
+            if (altDay === d || !isWorkCode(cand.days[altDay])) continue;
+            if (cov.balances[altDay].balance <= 0) continue;
+
+            const savedD = cand.days[d];
+            const savedAlt = cand.days[altDay];
+            cand.days[d] = `T`;
+            cand.days[altDay] = `F`;
+
+            const comp = analyzePersonCompliance(cand);
+            if (comp.isCompliant) {
+              if (!Array.isArray(cand.editedIndices)) cand.editedIndices = [];
+              if (cand.editedIndices.indexOf(d) === -1) cand.editedIndices.push(d);
+              if (cand.editedIndices.indexOf(altDay) === -1) cand.editedIndices.push(altDay);
+              cov.balances[d].scheduled++;
+              cov.balances[d].balance++;
+              cov.balances[altDay].scheduled--;
+              cov.balances[altDay].balance--;
+              deficit--;
+              filledCount++;
+              swapped = true;
+              break;
+            } else {
+              cand.days[d] = savedD;
+              cand.days[altDay] = savedAlt;
+            }
+          }
+
+          // Fallback: if no surplus day in same week, check if direct assignment stays within <= 5 consecutive
+          if (!swapped && deficit > 0) {
+            const savedD = cand.days[d];
+            cand.days[d] = `T`;
+            const comp = analyzePersonCompliance(cand);
+            if (comp.streakOk) {
+              if (!Array.isArray(cand.editedIndices)) cand.editedIndices = [];
+              if (cand.editedIndices.indexOf(d) === -1) cand.editedIndices.push(d);
+              cov.balances[d].scheduled++;
+              cov.balances[d].balance++;
+              deficit--;
+              filledCount++;
+            } else {
+              cand.days[d] = savedD;
+            }
+          }
+        }
+      }
+      return filledCount;
+    }
+
+    function recalculateFreedSlotsCoverage() {
+      const inactiveList = appState.staff.filter(function (p) {
+        return p.status === `Inativo`;
+      });
+      const activePool = appState.staff.filter(function (p) {
+        return p.status === `Ativo` && p.sector === `Motorista de Frota` && (p.plate === `RODÍZIO` || p.plate === `BACKUP`);
+      });
+      const cov = computeDailyFleetCoverage();
+
+      appState.freedSlots = inactiveList.map(function (person) {
+        const isDriver = person.sector === `Motorista de Frota`;
+        let coverageNote = `Turno operativo redistribuído na equipe ativa`;
+        if (isDriver) {
+          if (cov.totalGaps === 0) {
+            const reserveName = activePool.length > 0 ? activePool[0].name : `Pool Rodízio/Backup`;
+            coverageNote = `Vaga liberada na rotação (${person.plate}) coberta automaticamente por ${reserveName} — 0 buracos`;
+          } else {
+            coverageNote = `Vaga liberada na rotação (${person.plate}) — atenção: ${cov.totalGaps} dia(s) com saldo negativo`;
+          }
+        }
+        return {
+          staffId: person.id,
+          name: person.name,
+          sector: person.sector,
+          plate: person.plate || person.turma,
+          presentation: person.presentation,
+          note: coverageNote
+        };
+      });
+    }
+
+    // =========================================================================
+    // 5. AUTHENTICATION HANDLERS
+    // =========================================================================
+    function switchAuthTab(tab) {
+      uiState.authTab = tab;
+      const btnCollab = document.getElementById(`tab-btn-collab`);
+      const btnAdm = document.getElementById(`tab-btn-adm`);
+      const formCollab = document.getElementById(`form-collab-login`);
+      const formAdm = document.getElementById(`form-adm-login`);
+      const errCollab = document.getElementById(`collab-login-error`);
+      const errAdm = document.getElementById(`adm-login-error`);
+
+      if (errCollab) errCollab.classList.add(`hidden`);
+      if (errAdm) errAdm.classList.add(`hidden`);
+
+      if (tab === `collab`) {
+        if (btnCollab) { btnCollab.classList.add(`is-active`); btnCollab.setAttribute(`aria-selected`, `true`); }
+        if (btnAdm) { btnAdm.classList.remove(`is-active`); btnAdm.setAttribute(`aria-selected`, `false`); }
+        if (formCollab) formCollab.classList.remove(`hidden`);
+        if (formAdm) formAdm.classList.add(`hidden`);
+      } else {
+        if (btnAdm) { btnAdm.classList.add(`is-active`); btnAdm.setAttribute(`aria-selected`, `true`); }
+        if (btnCollab) { btnCollab.classList.remove(`is-active`); btnCollab.setAttribute(`aria-selected`, `false`); }
+        if (formAdm) formAdm.classList.remove(`hidden`);
+        if (formCollab) formCollab.classList.add(`hidden`);
+      }
+    }
+
+    function togglePasswordVisibility(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      inp.type = inp.type === `password` ? `text` : `password`;
+    }
+
+    function showInlineError(elId, msg) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove(`hidden`);
+    }
+
+    async function submitCollabLogin(event) {
+      event.preventDefault();
+      const cpfInput = document.getElementById(`login-cpf`);
+      const pwInput = document.getElementById(`login-collab-pw`);
+      const errBox = document.getElementById(`collab-login-error`);
+      if (errBox) errBox.classList.add(`hidden`);
+
+      if (!cpfInput || !pwInput) return;
+      const digits = cleanCpf(cpfInput.value);
+      const pw = String(pwInput.value || ``).trim();
+
+      if (!isValidCpf(digits)) {
+        showInlineError(`collab-login-error`, `CPF inválido. Verifique os 11 dígitos informados e tente novamente.`);
+        return;
+      }
+
+      const person = appState.staff.find(function (p) { return cleanCpf(p.cpf) === digits; });
+      if (!person) {
+        showInlineError(`collab-login-error`, `CPF não localizado no quadro do Plano RC03. Solicite o cadastro ao setor ADM.`);
+        return;
+      }
+
+      if (person.status === `Inativo`) {
+        showInlineError(`collab-login-error`, `Acesso bloqueado: o cadastro de ${person.name} está marcado como INATIVO no sistema.`);
+        return;
+      }
+
+      const expectedPw = digits.slice(0, 4);
+      if (pw !== expectedPw) {
+        showInlineError(`collab-login-error`, `Senha incorreta. Utilize exatamente os 4 primeiros dígitos do seu CPF.`);
+        return;
+      }
+
+      appState.session = { type: `collab`, cpf: digits };
+      uiState.collabWeek = getCurrentWeekNumber();
+      await persistState();
+      renderApp();
+    }
+
+    async function submitAdmLogin(event) {
+      event.preventDefault();
+      const userEl = document.getElementById(`login-adm-user`);
+      const pwEl = document.getElementById(`login-adm-pw`);
+      const errBox = document.getElementById(`adm-login-error`);
+      if (errBox) errBox.classList.add(`hidden`);
+
+      if (!userEl || !pwEl) return;
+      const user = String(userEl.value || ``).trim().toUpperCase();
+      const pw = String(pwEl.value || ``).trim();
+
+      if (user !== DEFAULT_ADM_USER || pw !== appState.admPassword) {
+        showInlineError(`adm-login-error`, `Credenciais inválidas. Verifique o usuário e a senha administrativa.`);
+        return;
+      }
+
+      appState.session = { type: `adm` };
+      await persistState();
+      renderApp();
+    }
+
+    async function handleLogout() {
+      appState.session = null;
+      const cpfEl = document.getElementById(`login-cpf`);
+      const collabPwEl = document.getElementById(`login-collab-pw`);
+      const admUserEl = document.getElementById(`login-adm-user`);
+      const admPwEl = document.getElementById(`login-adm-pw`);
+      if (cpfEl) cpfEl.value = ``;
+      if (collabPwEl) collabPwEl.value = ``;
+      if (admUserEl) admUserEl.value = ``;
+      if (admPwEl) admPwEl.value = ``;
+      await persistState();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 6. COLLABORATOR VIEW RENDERING (52 WEEKS / 12 MONTHS)
+    // =========================================================================
+    function populateCollabSelectors() {
+      const monthSel = document.getElementById(`collab-month-select`);
+      const weekSel = document.getElementById(`collab-week-select`);
+      if (!monthSel || !weekSel) return;
+
+      monthSel.innerHTML = MONTH_NAMES.map(function (m, idx) {
+        return `<option value="${idx}">${m} / 2026</option>`;
+      }).join(``);
+
+      const weekOpts = [];
+      for (let w = 1; w <= 52; w++) {
+        const dates = getWeekDates(w);
+        const label = `Semana ${w} (${formatDateBR(dates[0]).slice(0, 5)} – ${formatDateBR(dates[6]).slice(0, 5)})`;
+        weekOpts.push(`<option value="${w}">${label}</option>`);
+      }
+      weekSel.innerHTML = weekOpts.join(``);
+
+      const currentDates = getWeekDates(uiState.collabWeek);
+      const midDate = currentDates[3];
+      monthSel.value = String(midDate.getMonth());
+      weekSel.value = String(uiState.collabWeek);
+    }
+
+    function shiftCollabWeek(delta) {
+      uiState.collabWeek = Math.min(52, Math.max(1, uiState.collabWeek + delta));
+      renderCollabView();
+    }
+
+    function goCurrentCollabWeek() {
+      uiState.collabWeek = getCurrentWeekNumber();
+      renderCollabView();
+    }
+
+    function selectCollabWeek(val) {
+      uiState.collabWeek = Math.min(52, Math.max(1, Number(val) || 1));
+      renderCollabView();
+    }
+
+    function jumpCollabByMonth(monthIdxStr) {
+      const mIdx = Number(monthIdxStr);
+      for (let w = 1; w <= 52; w++) {
+        const dates = getWeekDates(w);
+        if (dates[3].getMonth() === mIdx) {
+          uiState.collabWeek = w;
+          break;
+        }
+      }
+      renderCollabView();
+    }
+
+    function renderCollabView() {
+      if (!appState.session || appState.session.type !== `collab`) return;
+      const person = appState.staff.find(function (p) {
+        return cleanCpf(p.cpf) === cleanCpf(appState.session.cpf);
+      });
+
+      if (!person || person.status === `Inativo`) {
+        handleLogout();
+        return;
+      }
+
+      populateCollabSelectors();
+
+      const isDriver = person.sector === `Motorista de Frota`;
+      const weekDates = getWeekDates(uiState.collabWeek);
+      const comp = analyzePersonCompliance(person);
+
+      // Count work & folga in selected week
+      let weekWorkCount = 0;
+      let weekFolgaCount = 0;
+      weekDates.forEach(function (dObj) {
+        const cIdx = getCycleIndexForDate(dObj);
+        if (isWorkCode(person.days[cIdx])) weekWorkCount++;
+        else weekFolgaCount++;
+      });
+
+      // KPI Strip (strict separation between Driver vs Operative/ADM)
+      const kpiGrid = document.getElementById(`collab-kpi-grid`);
+      if (kpiGrid) {
+        const maskedCpf = `•••.${formatCpf(person.cpf).slice(4)}`;
+        const secondTile = isDriver
+          ? `
+            <div class="kpi-tile">
+              <p class="mono-label">Veículo &amp; Apresentação</p>
+              <div class="kpi-value" style="color: var(--primary);">${person.plate}</div>
+              <div class="kpi-meta">Apresentação fixa: <strong>${person.presentation}</strong> &middot; ${person.turma}</div>
+            </div>
+          `
+          : `
+            <div class="kpi-tile">
+              <p class="mono-label">Setor &amp; Turno</p>
+              <div class="kpi-value" style="font-size: 1.25rem; color: var(--primary);">${person.shiftType}</div>
+              <div class="kpi-meta">${person.sector} &middot; Início: <strong>${person.presentation}</strong></div>
+            </div>
+          `;
+
+        kpiGrid.innerHTML = `
+          <div class="kpi-tile is-key">
+            <p class="mono-label">Colaborador Autenticado</p>
+            <div class="kpi-value" style="font-size: 1.2rem;">${person.name}</div>
+            <div class="kpi-meta">CPF ${maskedCpf} &middot; <span class="status-pill status-work" style="padding: 1px 6px;">ATIVO</span></div>
+          </div>
+          ${secondTile}
+          <div class="kpi-tile">
+            <p class="mono-label">Resumo da Semana ${uiState.collabWeek}</p>
+            <div class="kpi-value">${weekWorkCount}T / ${weekFolgaCount}F</div>
+            <div class="kpi-meta">Escala ${person.schedulePattern} &middot; ${comp.sundayOffCount} domingos de folga/ciclo</div>
+          </div>
+        `;
+      }
+
+      const headingEl = document.getElementById(`collab-week-heading`);
+      if (headingEl) {
+        headingEl.innerHTML = `Semana <strong>${uiState.collabWeek}</strong> &mdash; ${formatDateBR(weekDates[0])} a ${formatDateBR(weekDates[6])}`;
+      }
+      const summaryEl = document.getElementById(`collab-week-summary`);
+      if (summaryEl) {
+        summaryEl.textContent = `${MONTH_NAMES[weekDates[3].getMonth()].toUpperCase()} 2026`;
+      }
+
+      // 7-Day Schedule Cards
+      const daysGrid = document.getElementById(`collab-days-grid`);
+      if (daysGrid) {
+        daysGrid.innerHTML = weekDates.map(function (dObj, dPos) {
+          const cIdx = getCycleIndexForDate(dObj);
+          const code = person.days[cIdx];
+          const isWork = isWorkCode(code);
+          const iso = formatIsoDate(dObj);
+          const isToday = iso === TODAY_ISO;
+          const cycleRef = CYCLE_HEADERS[cIdx];
+
+          let detailsHtml = ``;
+          if (isWork) {
+            if (isDriver) {
+              detailsHtml = `
+                <div class="day-details">
+                  <div class="detail-row">
+                    <span class="detail-key">Apresentação</span>
+                    <span class="detail-val" style="color: var(--primary);">${person.presentation}</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-key">Placa</span>
+                    <span class="detail-val">${person.plate}</span>
+                  </div>
+                </div>
+              `;
+            } else {
+              const startTime = getOperativeDayStart(person, code);
+              detailsHtml = `
+                <div class="day-details">
+                  <div class="detail-row">
+                    <span class="detail-key">Início</span>
+                    <span class="detail-val" style="color: var(--primary);">${startTime}</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-key">Setor</span>
+                    <span class="detail-val">${person.sector}</span>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-key">Turno</span>
+                    <span class="detail-val">${person.shiftType}</span>
+                  </div>
+                </div>
+              `;
+            }
+          } else {
+            detailsHtml = `
+              <div class="day-details">
+                <div class="detail-row">
+                  <span class="detail-key">Situação</span>
+                  <span class="detail-val" style="color: var(--folga-text);">Descanso</span>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="day-card ${isWork ? `is-work` : `is-folga`} ${isToday ? `is-today` : ``}">
+              <div class="day-card-head">
+                <div>
+                  <div class="day-weekday">${WEEKDAY_LABELS[dPos]} ${isToday ? `&middot; HOJE` : ``}</div>
+                  <div class="day-date">${formatDateBR(dObj)}</div>
+                </div>
+                <span class="mono-label">${cycleRef}</span>
+              </div>
+              <div>
+                <span class="status-pill ${isWork ? `status-work` : `status-folga`}">
+                  ${isWork ? `TRABALHO` : `FOLGA`}
+                </span>
+              </div>
+              ${detailsHtml}
+            </article>
+          `;
+        }).join(``);
+      }
+
+      // 52-Week Mini-Map
+      const yearStrip = document.getElementById(`collab-year-strip`);
+      if (yearStrip) {
+        const chips = [];
+        for (let w = 1; w <= 52; w++) {
+          const wDates = getWeekDates(w);
+          const dots = wDates.map(function (dObj) {
+            const cIdx = getCycleIndexForDate(dObj);
+            return `<span class="mini-dot ${isWorkCode(person.days[cIdx]) ? `w` : `f`}"></span>`;
+          }).join(``);
+          const shortMonth = MONTH_NAMES[wDates[3].getMonth()].slice(0, 3).toUpperCase();
+          chips.push(`
+            <button type="button" class="week-chip ${w === uiState.collabWeek ? `is-selected` : ``}" onclick="selectCollabWeek(${w})">
+              <span class="week-chip-num">S${w} &middot; ${shortMonth}</span>
+              <span class="week-chip-dots">${dots}</span>
+            </button>
+          `);
+        }
+        yearStrip.innerHTML = chips.join(``);
+      }
+
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 7. ADMINISTRATIVE PANEL RENDERING (42-DAY MATRIX + CONTROLS)
+    // =========================================================================
+    function getFilteredAdmStaff() {
+      const search = uiState.admSearch.trim().toUpperCase();
+      return appState.staff.filter(function (p) {
+        if (uiState.admSector !== `Todos` && p.sector !== uiState.admSector) return false;
+        if (uiState.admStatusFilter !== `all` && p.status !== uiState.admStatusFilter) return false;
+        if (uiState.admTurmaFilter !== `all` && p.turma !== uiState.admTurmaFilter) return false;
+        if (search) {
+          const hay = `${p.name} ${p.cpf} ${formatCpf(p.cpf)} ${p.plate} ${p.sector} ${p.turma}`.toUpperCase();
+          if (hay.indexOf(search) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function setAdmSector(sector) {
+      uiState.admSector = sector;
+      uiState.admTurmaFilter = `all`;
+      renderAdmView();
+    }
+
+    function setAdmSearch(val) {
+      uiState.admSearch = val;
+      renderAdmMatrixOnly();
+    }
+
+    function setAdmStatusFilter(val) {
+      uiState.admStatusFilter = val;
+      renderAdmMatrixOnly();
+    }
+
+    function setAdmCycleFilter(val) {
+      uiState.admCycleFilter = val;
+      renderAdmCoverage();
+      renderAdmMatrixOnly();
+    }
+
+    function setAdmTurmaFilter(val) {
+      uiState.admTurmaFilter = val;
+      renderAdmMatrixOnly();
+    }
+
+    function getVisibleDayIndices() {
+      if (uiState.admCycleFilter === `all`) {
+        const arr = [];
+        for (let i = 0; i < 42; i++) arr.push(i);
+        return arr;
+      }
+      const w = Number(uiState.admCycleFilter);
+      const arr = [];
+      for (let d = 0; d < 7; d++) arr.push(w * 7 + d);
+      return arr;
+    }
+
+    function renderAdmView() {
+      recalculateFreedSlotsCoverage();
+      const cov = computeDailyFleetCoverage();
+      const totalStaff = appState.staff.length;
+      const activeTotal = appState.staff.filter(function (p) { return p.status === `Ativo`; }).length;
+      const inactiveTotal = totalStaff - activeTotal;
+      const activeDrivers = cov.activeDriverCount;
+
+      // 1. KPI Grid
+      const kpiGrid = document.getElementById(`adm-kpi-grid`);
+      if (kpiGrid) {
+        kpiGrid.innerHTML = `
+          <div class="kpi-tile is-key">
+            <p class="mono-label">Efetivo Ativo Geral</p>
+            <div class="kpi-value">${activeTotal} / ${totalStaff}</div>
+            <div class="kpi-meta">${inactiveTotal} colaborador(es) inativo(s)</div>
+          </div>
+          <div class="kpi-tile">
+            <p class="mono-label">Motoristas Frota Ativos</p>
+            <div class="kpi-value">${activeDrivers} / 70</div>
+            <div class="kpi-meta">${cov.totalGaps === 0 ? `0 saídas descobertas no ciclo` : `${cov.totalGaps} dia(s) abaixo da curva`}</div>
+          </div>
+          <div class="kpi-tile">
+            <p class="mono-label">Demanda Semanal (T2 + T3)</p>
+            <div class="kpi-value">304</div>
+            <div class="kpi-meta">Curva diária: 23 a 52 saídas/dia</div>
+          </div>
+          <div class="kpi-tile">
+            <p class="mono-label">Ajustes &amp; Vagas Liberadas</p>
+            <div class="kpi-value">${appState.adjustLogs.length} / ${appState.freedSlots.length}</div>
+            <div class="kpi-meta">Ajustes pontuais / Vagas em rotação</div>
+          </div>
+        `;
+      }
+
+      // 2. Sector Tabs
+      const sectors = [
+        { key: `Todos`, label: `Todos` },
+        { key: `Motorista de Frota`, label: `Motoristas Frota` },
+        { key: `Analista ADM`, label: `Analistas ADM` },
+        { key: `Analista Torre`, label: `Torre de Controle` },
+        { key: `Líder de Pátio`, label: `Líderes de Pátio` },
+        { key: `Motorista de Manobra`, label: `Manobristas` }
+      ];
+      const tabsEl = document.getElementById(`adm-sector-tabs`);
+      if (tabsEl) {
+        tabsEl.innerHTML = sectors.map(function (sec) {
+          const count = sec.key === `Todos`
+            ? appState.staff.length
+            : appState.staff.filter(function (p) { return p.sector === sec.key; }).length;
+          return `
+            <button type="button" class="sector-tab ${uiState.admSector === sec.key ? `is-active` : ``}" onclick="setAdmSector('${sec.key}')">
+              ${sec.label} <span class="mono-label">(${count})</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      // 3. Turma Dropdown
+      const turmaEl = document.getElementById(`adm-turma-filter`);
+      if (turmaEl) {
+        const turmasSet = new Set();
+        appState.staff.forEach(function (p) {
+          if (uiState.admSector === `Todos` || p.sector === uiState.admSector) {
+            turmasSet.add(p.turma);
+          }
+        });
+        const opts = [`<option value="all">Todas as Turmas / Turnos</option>`];
+        Array.from(turmasSet).sort().forEach(function (t) {
+          opts.push(`<option value="${t}">${t}</option>`);
+        });
+        turmaEl.innerHTML = opts.join(``);
+        turmaEl.value = uiState.admTurmaFilter;
+      }
+
+      renderAdmCoverage();
+      renderAdmMatrixOnly();
+      renderAdmAudit();
+      refreshIcons();
+    }
+
+    function renderAdmCoverage() {
+      const cov = computeDailyFleetCoverage();
+      const visibleIndices = getVisibleDayIndices();
+      const badgeEl = document.getElementById(`adm-coverage-badge`);
+      if (badgeEl) {
+        if (cov.totalGaps === 0) {
+          badgeEl.className = `status-pill status-work`;
+          badgeEl.textContent = `100% COBERTURA · 0 BURACOS`;
+        } else {
+          badgeEl.className = `status-pill status-inactive`;
+          badgeEl.textContent = `${cov.totalGaps} DIA(S) COM DÉFICIT`;
+        }
+      }
+
+      const container = document.getElementById(`adm-coverage-container`);
+      if (!container) return;
+
+      const headCols = visibleIndices.map(function (i) {
+        return `<th>${CYCLE_HEADERS[i]}</th>`;
+      }).join(``);
+      const reqCols = visibleIndices.map(function (i) {
+        return `<td>${cov.balances[i].required}</td>`;
+      }).join(``);
+      const schCols = visibleIndices.map(function (i) {
+        return `<td>${cov.balances[i].scheduled}</td>`;
+      }).join(``);
+      const balCols = visibleIndices.map(function (i) {
+        const b = cov.balances[i].balance;
+        return `<td class="${b >= 0 ? `cov-ok` : `cov-gap`}">${b >= 0 ? `+${b}` : b}</td>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <table class="coverage-table">
+          <thead>
+            <tr>
+              <th>Indicador (Frota 70)</th>
+              ${headCols}
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Saídas Necessárias</td>${reqCols}</tr>
+            <tr><td>Motoristas Escalados</td>${schCols}</tr>
+            <tr><td>Saldo Cobertura</td>${balCols}</tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderAdmMatrixOnly() {
+      const filtered = getFilteredAdmStaff();
+      const visibleIndices = getVisibleDayIndices();
+      const container = document.getElementById(`adm-matrix-scroll`);
+      if (!container) return;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="padding: var(--space-lg); text-align: center; color: var(--on-surface-variant);">Nenhum colaborador encontrado para os filtros aplicados.</div>`;
+        return;
+      }
+
+      const dayHeaders = visibleIndices.map(function (i) {
+        return `<th>${CYCLE_HEADERS[i]}</th>`;
+      }).join(``);
+
+      const rowsHtml = filtered.map(function (p) {
+        const isInactive = p.status === `Inativo`;
+        const isDriver = p.sector === `Motorista de Frota`;
+        const infoTag = isDriver ? `${p.plate} · ${p.presentation}→${p.departure}` : `${p.sector} · ${p.presentation}`;
+        const statusBtn = isInactive
+          ? `<button type="button" class="mini-action-btn is-activate" onclick="openStatusModal('${p.id}')">Reativar</button>`
+          : `<button type="button" class="mini-action-btn is-inactivate" onclick="openStatusModal('${p.id}')">Inativar</button>`;
+
+        const dayCells = visibleIndices.map(function (dIdx) {
+          const code = p.days[dIdx];
+          const isWork = isWorkCode(code);
+          const isEdited = Array.isArray(p.editedIndices) && p.editedIndices.indexOf(dIdx) !== -1;
+          let cls = isWork ? (code === `T` ? `cell-t` : `cell-shift`) : `cell-f`;
+          if (isEdited) cls += ` cell-edited`;
+          return `
+            <td style="text-align: center;">
+              <button type="button" class="day-cell-btn ${cls}" title="${p.name} · ${CYCLE_HEADERS[dIdx]} (${isWork ? `TRABALHO` : `FOLGA`})" onclick="openAdjustModal('${p.id}', ${dIdx})">
+                ${code}
+              </button>
+            </td>
+          `;
+        }).join(``);
+
+        return `
+          <tr class="${isInactive ? `is-inactive-row` : ``}">
+            <td class="sticky-col-1"><span class="mono-label">${p.num}</span></td>
+            <td class="sticky-col-2">
+              <div class="collab-cell-name">${p.name}</div>
+              <div class="collab-cell-sub">
+                <span>CPF: ${formatCpf(p.cpf)}</span>
+                <span>Senha: ${p.cpf.slice(0, 4)}</span>
+                ${statusBtn}
+              </div>
+              <div class="collab-cell-sub">
+                <span>${infoTag}</span>
+                <span>&middot; ${p.turma}</span>
+                ${isInactive ? `<span class="status-pill status-inactive" style="padding: 1px 5px; font-size: 0.65rem;">INATIVO</span>` : ``}
+              </div>
+            </td>
+            ${dayCells}
+          </tr>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th class="sticky-col-1">Nº</th>
+              <th class="sticky-col-2">Colaborador / CPF / Turno</th>
+              ${dayHeaders}
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderAdmAudit() {
+      const auditEl = document.getElementById(`adm-audit-grid`);
+      if (!auditEl) return;
+
+      const complianceIssues = [];
+      appState.staff.filter(function (p) { return p.status === `Ativo`; }).forEach(function (p) {
+        const res = analyzePersonCompliance(p);
+        if (!res.isCompliant) {
+          complianceIssues.push({
+            name: p.name,
+            sector: p.sector,
+            detail: `Máx ${res.maxConsecutive}d seguidos${res.badWeeks.length ? ` · ${res.badWeeks.join(`, `)}` : ``}`
+          });
+        }
+      });
+
+      const issuesHtml = complianceIssues.length === 0
+        ? `<div class="notice-strip notice-positive">Todos os colaboradores ativos cumprem integralmente a trava de máximo 5 dias consecutivos (5x2), 2 folgas semanais e alternância 12x36.</div>`
+        : `<ul class="audit-list">${complianceIssues.map(function (it) {
+            return `<li><span><strong>${it.name}</strong> (${it.sector})</span><span class="status-pill status-inactive">${it.detail}</span></li>`;
+          }).join(``)}</ul>`;
+
+      const freedHtml = appState.freedSlots.length === 0
+        ? `<div class="notice-strip">Nenhum colaborador inativado no momento. Todos os 88 postos originais estão ativos na rotação.</div>`
+        : `<ul class="audit-list">${appState.freedSlots.map(function (slot) {
+            return `<li><span><strong>${slot.name}</strong> &mdash; ${slot.note}</span><span class="status-pill status-gold">VAGA LIBERADA</span></li>`;
+          }).join(``)}</ul>`;
+
+      const logsHtml = appState.adjustLogs.length === 0
+        ? `<div class="notice-strip">Nenhum ajuste pontual registrado ainda. Clique em qualquer dia da matriz para ajustar.</div>`
+        : `<ul class="audit-list">${appState.adjustLogs.slice(0, 12).map(function (lg) {
+            return `<li><span><strong>${lg.name}</strong> (${lg.dayLabel}): ${lg.fromLabel} &rarr; ${lg.toLabel}${lg.reason ? ` (${lg.reason})` : ``}</span><span class="mono-label">${lg.timestamp}</span></li>`;
+          }).join(``)}</ul>`;
+
+      auditEl.innerHTML = `
+        <div class="layer-high" style="display: grid; gap: var(--space-sm);">
+          <p class="mono-label">Trava Legal EC 141/2026 (${complianceIssues.length} alerta(s))</p>
+          ${issuesHtml}
+        </div>
+        <div class="layer-high" style="display: grid; gap: var(--space-sm);">
+          <p class="mono-label">Vagas Liberadas &amp; Cobertura Automática (${appState.freedSlots.length})</p>
+          ${freedHtml}
+        </div>
+        <div class="layer-high" style="display: grid; gap: var(--space-sm);">
+          <p class="mono-label">Histórico Recente de Ajustes Pontuais (${appState.adjustLogs.length})</p>
+          ${logsHtml}
+        </div>
+      `;
+    }
+
+    function showAdmBanner(msg, isError) {
+      const el = document.getElementById(`adm-feedback-banner`);
+      if (!el) return;
+      el.className = `notice-strip ${isError ? `notice-error` : `notice-positive`}`;
+      el.textContent = msg;
+      el.classList.remove(`hidden`);
+    }
+
+    // =========================================================================
+    // 8. POINT ADJUSTMENT MODAL (EXPLICIT CONFIRMATION REQUIRED)
+    // =========================================================================
+    function openAdjustModal(staffId, dayIdx) {
+      const person = appState.staff.find(function (p) { return p.id === staffId; });
+      if (!person) return;
+
+      const currentCode = person.days[dayIdx];
+      const currentlyWork = isWorkCode(currentCode);
+
+      uiState.pendingAdjust = {
+        staffId: staffId,
+        dayIdx: dayIdx,
+        currentCode: currentCode,
+        currentlyWork: currentlyWork
+      };
+
+      const metaEl = document.getElementById(`adjust-modal-meta`);
+      const qEl = document.getElementById(`adjust-modal-question`);
+      const legalEl = document.getElementById(`adjust-modal-legal`);
+      const reasonEl = document.getElementById(`adjust-reason`);
+      if (reasonEl) reasonEl.value = ``;
+
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <div><strong>${person.name}</strong> &middot; <span class="mono-label">${person.sector}</span></div>
+          <div class="mono-label">Dia selecionado: ${CYCLE_HEADERS[dayIdx]} &middot; Status atual: ${currentlyWork ? `TRABALHO (${currentCode})` : `FOLGA (F)`}</div>
+        `;
+      }
+
+      if (qEl) {
+        if (currentlyWork) {
+          qEl.className = `notice-strip notice-warning`;
+          qEl.textContent = `Tem certeza que deseja alterar este dia de TRABALHO para FOLGA?`;
+        } else {
+          qEl.className = `notice-strip notice-warning`;
+          qEl.textContent = `Tem certeza que deseja alterar este dia de FOLGA para TRABALHO?`;
+        }
+      }
+
+      // Simulate change for legal & coverage preview
+      if (legalEl) {
+        const clone = JSON.parse(JSON.stringify(person));
+        clone.days[dayIdx] = currentlyWork ? `F` : getDefaultWorkCode(person);
+        const simComp = analyzePersonCompliance(clone);
+        if (simComp.isCompliant) {
+          legalEl.className = `notice-strip notice-positive`;
+          legalEl.textContent = `Conformidade OK: alteração mantém o limite de até ${simComp.maxAllowed} dias consecutivos de trabalho e equilíbrio semanal.`;
+        } else {
+          legalEl.className = `notice-strip notice-error`;
+          legalEl.textContent = `Alerta de Trava Legal: após esta alteração, o colaborador ficará com ${simComp.maxConsecutive} dias consecutivos de trabalho${simComp.badWeeks.length ? ` e desbalanceamento em ${simComp.badWeeks.join(`, `)}` : ``}.`;
+        }
+      }
+
+      const modal = document.getElementById(`adjust-modal`);
+      if (modal) modal.classList.remove(`hidden`);
+    }
+
+    function getDefaultWorkCode(person) {
+      if (person.sector === `Motorista de Frota`) return `T`;
+      if (person.sector === `Analista ADM` || person.sector === `Analista Torre`) {
+        if (person.turma.indexOf(`Manhã`) !== -1) return `M`;
+        if (person.turma.indexOf(`Tarde`) !== -1) return `T`;
+        return `R`;
+      }
+      if (person.turma.indexOf(`Noturno`) !== -1) return `N`;
+      return `D`;
+    }
+
+    function closeAdjustModal() {
+      uiState.pendingAdjust = null;
+      const modal = document.getElementById(`adjust-modal`);
+      if (modal) modal.classList.add(`hidden`);
+    }
+
+    async function confirmDayAdjustment() {
+      if (!uiState.pendingAdjust) return;
+      const info = uiState.pendingAdjust;
+      const person = appState.staff.find(function (p) { return p.id === info.staffId; });
+      if (!person) { closeAdjustModal(); return; }
+
+      const newCode = info.currentlyWork ? `F` : getDefaultWorkCode(person);
+      person.days[info.dayIdx] = newCode;
+      if (!Array.isArray(person.editedIndices)) person.editedIndices = [];
+      if (person.editedIndices.indexOf(info.dayIdx) === -1) {
+        person.editedIndices.push(info.dayIdx);
+      }
+
+      const reasonEl = document.getElementById(`adjust-reason`);
+      const reason = reasonEl ? String(reasonEl.value || ``).trim() : ``;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, `0`)}:${String(now.getMinutes()).padStart(2, `0`)}`;
+
+      appState.adjustLogs.unshift({
+        name: person.name,
+        dayLabel: CYCLE_HEADERS[info.dayIdx],
+        fromLabel: info.currentlyWork ? `TRABALHO` : `FOLGA`,
+        toLabel: info.currentlyWork ? `FOLGA` : `TRABALHO`,
+        reason: reason,
+        timestamp: timeStr
+      });
+
+      closeAdjustModal();
+      await persistState();
+      renderAdmView();
+      showAdmBanner(`Ajuste pontual aplicado: ${person.name} em ${CYCLE_HEADERS[info.dayIdx]} alterado para ${info.currentlyWork ? `FOLGA` : `TRABALHO`}.`, false);
+    }
+
+    // =========================================================================
+    // 9. INACTIVATE / REACTIVATE COLLABORATOR MODAL
+    // =========================================================================
+    function openStatusModal(staffId) {
+      const person = appState.staff.find(function (p) { return p.id === staffId; });
+      if (!person) return;
+      const nextStatus = person.status === `Ativo` ? `Inativo` : `Ativo`;
+      uiState.pendingStatus = { staffId: staffId, nextStatus: nextStatus };
+
+      const body = document.getElementById(`status-modal-body`);
+      const confirmBtn = document.getElementById(`btn-confirm-status`);
+      if (body) {
+        if (nextStatus === `Inativo`) {
+          body.innerHTML = `
+            <div class="layer-high">
+              <strong>${person.name}</strong> &middot; CPF ${formatCpf(person.cpf)}
+              <div class="mono-label">${person.sector} &middot; ${person.plate || person.turma}</div>
+            </div>
+            <div class="notice-strip notice-warning">
+              Ao marcar como <strong>INATIVO</strong>:
+              <br>1. O login por CPF será bloqueado imediatamente.
+              <br>2. A vaga na rotação será liberada automaticamente para cobertura pelo pool de rodízio/backup sem gerar buracos nas saídas.
+            </div>
+          `;
+          if (confirmBtn) {
+            confirmBtn.className = `btn btn-danger btn-compact`;
+            confirmBtn.textContent = `Confirmar Inativação`;
+          }
+        } else {
+          body.innerHTML = `
+            <div class="layer-high">
+              <strong>${person.name}</strong> &middot; CPF ${formatCpf(person.cpf)}
+              <div class="mono-label">${person.sector} &middot; ${person.plate || person.turma}</div>
+            </div>
+            <div class="notice-strip notice-positive">
+              Deseja reativar este colaborador para o status <strong>ATIVO</strong>? O acesso por CPF e a alocação na matriz serão restaurados imediatamente.
+            </div>
+          `;
+          if (confirmBtn) {
+            confirmBtn.className = `btn btn-primary btn-compact`;
+            confirmBtn.textContent = `Confirmar Reativação`;
+          }
+        }
+      }
+
+      const modal = document.getElementById(`status-modal`);
+      if (modal) modal.classList.remove(`hidden`);
+    }
+
+    function closeStatusModal() {
+      uiState.pendingStatus = null;
+      const modal = document.getElementById(`status-modal`);
+      if (modal) modal.classList.add(`hidden`);
+    }
+
+    async function confirmToggleStatus() {
+      if (!uiState.pendingStatus) return;
+      const person = appState.staff.find(function (p) { return p.id === uiState.pendingStatus.staffId; });
+      if (!person) { closeStatusModal(); return; }
+
+      person.status = uiState.pendingStatus.nextStatus;
+      let reallocated = 0;
+      if (person.status === `Inativo` && person.sector === `Motorista de Frota`) {
+        reallocated = autoRebalanceFleetCoverage();
+      }
+      recalculateFreedSlotsCoverage();
+      closeStatusModal();
+      await persistState();
+      renderAdmView();
+      const extraMsg = reallocated > 0 ? ` ${reallocated} turno(s) redistribuído(s) automaticamente para manter 0 buracos.` : ``;
+      showAdmBanner(`${person.name} atualizado para status ${person.status}. Rotação e cobertura recalculadas.${extraMsg}`, false);
+    }
+
+    // =========================================================================
+    // 10. EXCEL MASS UPLOAD (.xlsx / .csv) — PURE VANILLA JS (NO UNAPPROVED CDNS)
+    // =========================================================================
+    function openUploadModal() {
+      uiState.pendingUploadRows = null;
+      const preview = document.getElementById(`upload-preview-box`);
+      const applyBtn = document.getElementById(`btn-apply-upload`);
+      const fileInp = document.getElementById(`upload-file-input`);
+      if (preview) { preview.classList.add(`hidden`); preview.innerHTML = ``; }
+      if (applyBtn) applyBtn.classList.add(`hidden`);
+      if (fileInp) fileInp.value = ``;
+      const modal = document.getElementById(`upload-modal`);
+      if (modal) modal.classList.remove(`hidden`);
+    }
+
+    function closeUploadModal() {
+      uiState.pendingUploadRows = null;
+      const modal = document.getElementById(`upload-modal`);
+      if (modal) modal.classList.add(`hidden`);
+    }
+
+    function handleUploadDragOver(e) {
+      e.preventDefault();
+      const dz = document.getElementById(`upload-dropzone`);
+      if (dz) dz.classList.add(`is-dragover`);
+    }
+
+    function handleUploadDragLeave(e) {
+      e.preventDefault();
+      const dz = document.getElementById(`upload-dropzone`);
+      if (dz) dz.classList.remove(`is-dragover`);
+    }
+
+    function handleUploadDrop(e) {
+      e.preventDefault();
+      const dz = document.getElementById(`upload-dropzone`);
+      if (dz) dz.classList.remove(`is-dragover`);
+      if (e.dataTransfer && e.dataTransfer.files) {
+        handleUploadFileSelect(e.dataTransfer.files);
+      }
+    }
+
+    async function handleUploadFileSelect(files) {
+      if (!files || files.length === 0) return;
+      const file = files[0];
+      const preview = document.getElementById(`upload-preview-box`);
+      const applyBtn = document.getElementById(`btn-apply-upload`);
+      if (!preview) return;
+
+      preview.classList.remove(`hidden`);
+      preview.innerHTML = `<div class="notice-strip">Processando arquivo "${file.name}"…</div>`;
+
+      try {
+        let matrixRows = [];
+        if (file.name.toLowerCase().endsWith(`.xlsx`)) {
+          matrixRows = await parseXlsxToRows(file);
+        } else {
+          const text = await file.text();
+          matrixRows = parseCsvToRows(text);
+        }
+
+        if (matrixRows.length < 2) {
+          preview.innerHTML = `<div class="notice-strip notice-error">Arquivo vazio ou sem linhas de dados após o cabeçalho.</div>`;
+          if (applyBtn) applyBtn.classList.add(`hidden`);
+          return;
+        }
+
+        const parsed = mapUploadedMatrix(matrixRows);
+        uiState.pendingUploadRows = parsed;
+
+        preview.innerHTML = `
+          <div class="notice-strip ${parsed.records.length > 0 ? `notice-positive` : `notice-error`}">
+            Arquivo lido: <strong>${parsed.updates} atualização(ões)</strong> por CPF, <strong>${parsed.inserts} novo(s) registro(s)</strong>, ${parsed.skipped} linha(s) ignorada(s).
+          </div>
+        `;
+        if (applyBtn) {
+          if (parsed.records.length > 0) applyBtn.classList.remove(`hidden`);
+          else applyBtn.classList.add(`hidden`);
+        }
+      } catch (err) {
+        preview.innerHTML = `<div class="notice-strip notice-error">Erro ao ler planilha: certifique-se de enviar um .xlsx válido ou .csv UTF-8.</div>`;
+        if (applyBtn) applyBtn.classList.add(`hidden`);
+      }
+    }
+
+    function parseCsvToRows(text) {
+      const clean = text.replace(/^\uFEFF/, ``);
+      const firstLine = clean.split(/\r?\n/)[0] || ``;
+      const delim = (firstLine.split(`;`).length > firstLine.split(`,`).length) ? `;` : `,`;
+      const rows = [];
+      let row = [];
+      let cur = ``;
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === `"` && next === `"`) { cur += `"`; i++; }
+          else if (ch === `"`) { inQuotes = false; }
+          else { cur += ch; }
+        } else {
+          if (ch === `"`) { inQuotes = true; }
+          else if (ch === delim) { row.push(cur.trim()); cur = ``; }
+          else if (ch === `\n` || ch === `\r`) {
+            if (ch === `\r` && next === `\n`) i++;
+            row.push(cur.trim());
+            if (row.some(function (c) { return c !== ``; })) rows.push(row);
+            row = [];
+            cur = ``;
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      if (cur !== `` || row.length > 0) {
+        row.push(cur.trim());
+        if (row.some(function (c) { return c !== ``; })) rows.push(row);
+      }
+      return rows;
+    }
+
+    // Pure-JS XLSX parser using browser DecompressionStream('deflate-raw') + DOMParser
+    async function parseXlsxToRows(file) {
+      const buf = await file.arrayBuffer();
+      const view = new DataView(buf);
+      const u8 = new Uint8Array(buf);
+      const entries = {};
+
+      // Locate End of Central Directory (0x06054b50)
+      let eocdOffset = -1;
+      for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) {
+          eocdOffset = i;
+          break;
+        }
+      }
+      if (eocdOffset === -1) throw new Error(`ZIP inválido`);
+
+      const cdOffset = view.getUint32(eocdOffset + 16, true);
+      const cdCount = view.getUint16(eocdOffset + 10, true);
+      const td = new TextDecoder(`utf-8`);
+      let ptr = cdOffset;
+
+      for (let idx = 0; idx < cdCount; idx++) {
+        if (view.getUint32(ptr, true) !== 0x02014b50) break;
+        const method = view.getUint16(ptr + 10, true);
+        const compSize = view.getUint32(ptr + 20, true);
+        const nameLen = view.getUint16(ptr + 28, true);
+        const extraLen = view.getUint16(ptr + 30, true);
+        const commentLen = view.getUint16(ptr + 32, true);
+        const localOffset = view.getUint32(ptr + 42, true);
+        const name = td.decode(u8.subarray(ptr + 46, ptr + 46 + nameLen));
+        ptr += 46 + nameLen + extraLen + commentLen;
+
+        if (name === `xl/sharedStrings.xml` || name === `xl/worksheets/sheet1.xml`) {
+          const lNameLen = view.getUint16(localOffset + 26, true);
+          const lExtraLen = view.getUint16(localOffset + 28, true);
+          const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+          const compBytes = u8.subarray(dataStart, dataStart + compSize);
+
+          if (method === 0) {
+            entries[name] = td.decode(compBytes);
+          } else if (method === 8) {
+            const ds = new DecompressionStream(`deflate-raw`);
+            const writer = ds.writable.getWriter();
+            writer.write(compBytes);
+            writer.close();
+            const outBuf = await new Response(ds.readable).arrayBuffer();
+            entries[name] = td.decode(outBuf);
+          }
+        }
+      }
+
+      if (!entries[`xl/worksheets/sheet1.xml`]) throw new Error(`sheet1.xml ausente`);
+
+      const domParser = new DOMParser();
+      const sharedStrings = [];
+      if (entries[`xl/sharedStrings.xml`]) {
+        const ssDoc = domParser.parseFromString(entries[`xl/sharedStrings.xml`], `application/xml`);
+        const siNodes = ssDoc.getElementsByTagName(`si`);
+        for (let i = 0; i < siNodes.length; i++) {
+          const tNodes = siNodes[i].getElementsByTagName(`t`);
+          let txt = ``;
+          for (let j = 0; j < tNodes.length; j++) txt += tNodes[j].textContent || ``;
+          sharedStrings.push(txt);
+        }
+      }
+
+      const sheetDoc = domParser.parseFromString(entries[`xl/worksheets/sheet1.xml`], `application/xml`);
+      const rowNodes = sheetDoc.getElementsByTagName(`row`);
+      const rows = [];
+
+      function colRefToIndex(ref) {
+        const letters = String(ref || ``).replace(/[^A-Z]/gi, ``).toUpperCase();
+        let col = 0;
+        for (let i = 0; i < letters.length; i++) {
+          col = col * 26 + (letters.charCodeAt(i) - 64);
+        }
+        return Math.max(0, col - 1);
+      }
+
+      for (let r = 0; r < rowNodes.length; r++) {
+        const cNodes = rowNodes[r].getElementsByTagName(`c`);
+        const rowArr = [];
+        for (let c = 0; c < cNodes.length; c++) {
+          const cell = cNodes[c];
+          const colIdx = colRefToIndex(cell.getAttribute(`r`));
+          const tAttr = cell.getAttribute(`t`);
+          let val = ``;
+          if (tAttr === `inlineStr`) {
+            const isNode = cell.getElementsByTagName(`t`)[0];
+            val = isNode ? (isNode.textContent || ``) : ``;
+          } else {
+            const vNode = cell.getElementsByTagName(`v`)[0];
+            const rawVal = vNode ? (vNode.textContent || ``) : ``;
+            val = (tAttr === `s` && sharedStrings[Number(rawVal)] !== undefined)
+              ? sharedStrings[Number(rawVal)]
+              : rawVal;
+          }
+          while (rowArr.length <= colIdx) rowArr.push(``);
+          rowArr[colIdx] = String(val).trim();
+        }
+        if (rowArr.some(function (x) { return x !== ``; })) rows.push(rowArr);
+      }
+
+      return rows;
+    }
+
+    function normalizeHeader(h) {
+      return String(h || ``).toLowerCase().normalize(`NFD`).replace(/[\u0300-\u036f]/g, ``).replace(/[^a-z0-9]/g, ``);
+    }
+
+    function mapUploadedMatrix(matrixRows) {
+      const headers = matrixRows[0].map(normalizeHeader);
+      const colMap = {
+        cpf: headers.findIndex(function (h) { return h === `cpf`; }),
+        name: headers.findIndex(function (h) { return h.indexOf(`nome`) !== -1 || h.indexOf(`motorista`) !== -1 || h.indexOf(`colaborador`) !== -1; }),
+        sector: headers.findIndex(function (h) { return h.indexOf(`setor`) !== -1 || h.indexOf(`funcao`) !== -1; }),
+        plate: headers.findIndex(function (h) { return h.indexOf(`placa`) !== -1; }),
+        presentation: headers.findIndex(function (h) { return h.indexOf(`apresenta`) !== -1 || h.indexOf(`horario`) !== -1 || h.indexOf(`inicio`) !== -1; }),
+        departure: headers.findIndex(function (h) { return h.indexOf(`saida`) !== -1; }),
+        turma: headers.findIndex(function (h) { return h.indexOf(`turma`) !== -1 || h.indexOf(`turno`) !== -1; }),
+        status: headers.findIndex(function (h) { return h === `status` || h === `situacao`; })
+      };
+
+      const cycleCols = CYCLE_HEADERS.map(function (ch) {
+        const norm = normalizeHeader(ch);
+        return headers.findIndex(function (h) { return h === norm; });
+      });
+
+      const records = [];
+      let updates = 0;
+      let inserts = 0;
+      let skipped = 0;
+
+      for (let r = 1; r < matrixRows.length; r++) {
+        const line = matrixRows[r];
+        const cpfVal = colMap.cpf !== -1 ? cleanCpf(line[colMap.cpf]) : ``;
+        if (cpfVal.length !== 11) {
+          skipped++;
+          continue;
+        }
+        const existing = appState.staff.find(function (p) { return cleanCpf(p.cpf) === cpfVal; });
+        if (existing) updates++;
+        else inserts++;
+
+        const dayOverrides = {};
+        cycleCols.forEach(function (cIdx, dPos) {
+          if (cIdx !== -1 && line[cIdx]) {
+            const v = String(line[cIdx]).trim().toUpperCase().slice(0, 1);
+            if ([`T`, `F`, `M`, `R`, `D`, `N`].indexOf(v) !== -1) {
+              dayOverrides[dPos] = v;
+            }
+          }
+        });
+
+        records.push({
+          cpf: cpfVal,
+          name: colMap.name !== -1 ? line[colMap.name] : ``,
+          sector: colMap.sector !== -1 ? line[colMap.sector] : ``,
+          plate: colMap.plate !== -1 ? line[colMap.plate] : ``,
+          presentation: colMap.presentation !== -1 ? line[colMap.presentation] : ``,
+          departure: colMap.departure !== -1 ? line[colMap.departure] : ``,
+          turma: colMap.turma !== -1 ? line[colMap.turma] : ``,
+          status: colMap.status !== -1 ? line[colMap.status] : ``,
+          dayOverrides: dayOverrides
+        });
+      }
+
+      return { records: records, updates: updates, inserts: inserts, skipped: skipped };
+    }
+
+    async function applyMassUpload() {
+      if (!uiState.pendingUploadRows || uiState.pendingUploadRows.records.length === 0) return;
+      const parsed = uiState.pendingUploadRows;
+
+      parsed.records.forEach(function (rec) {
+        const existing = appState.staff.find(function (p) { return cleanCpf(p.cpf) === rec.cpf; });
+        if (existing) {
+          if (rec.name) existing.name = rec.name.toUpperCase();
+          if (rec.sector) existing.sector = rec.sector;
+          if (rec.plate) existing.plate = rec.plate.toUpperCase();
+          if (rec.presentation) existing.presentation = rec.presentation;
+          if (rec.departure) existing.departure = rec.departure;
+          if (rec.turma) existing.turma = rec.turma;
+          if (rec.status) {
+            existing.status = rec.status.toLowerCase().indexOf(`inat`) !== -1 ? `Inativo` : `Ativo`;
+          }
+          Object.keys(rec.dayOverrides).forEach(function (dKey) {
+            existing.days[Number(dKey)] = rec.dayOverrides[dKey];
+          });
+        } else {
+          const defaultDays = new Array(42).fill(`T`);
+          for (let w = 0; w < 6; w++) {
+            defaultDays[w * 7] = `F`;
+            defaultDays[w * 7 + 1] = `F`;
+          }
+          Object.keys(rec.dayOverrides).forEach(function (dKey) {
+            defaultDays[Number(dKey)] = rec.dayOverrides[dKey];
+          });
+          appState.staff.push({
+            id: `IMP-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            num: appState.staff.length + 1,
+            cpf: rec.cpf,
+            name: (rec.name || `NOVO COLABORADOR`).toUpperCase(),
+            sector: rec.sector || `Motorista de Frota`,
+            plate: (rec.plate || `RODÍZIO`).toUpperCase(),
+            presentation: rec.presentation || `06:00`,
+            departure: rec.departure || `07:30`,
+            turma: rec.turma || `Turma A`,
+            shiftType: `FIXO`,
+            schedulePattern: `5x2 Rotativa`,
+            situation: `Importado via Planilha`,
+            status: rec.status && rec.status.toLowerCase().indexOf(`inat`) !== -1 ? `Inativo` : `Ativo`,
+            days: defaultDays,
+            editedIndices: []
+          });
+        }
+      });
+
+      recalculateFreedSlotsCoverage();
+      closeUploadModal();
+      await persistState();
+      renderAdmView();
+      showAdmBanner(`Importação em massa concluída: ${parsed.updates} atualizados e ${parsed.inserts} inseridos via CPF.`, false);
+    }
+
+    function exportScheduleCsv() {
+      const header = [`CPF`, `Nome`, `Setor`, `Placa`, `Apresentacao`, `Saida`, `Turma`, `Status`].concat(CYCLE_HEADERS);
+      const lines = [header.join(`;`)];
+
+      appState.staff.forEach(function (p) {
+        const base = [
+          formatCpf(p.cpf),
+          p.name,
+          p.sector,
+          p.plate || `-`,
+          p.presentation,
+          p.departure || `-`,
+          p.turma,
+          p.status
+        ].concat(p.days);
+        lines.push(base.join(`;`));
+      });
+
+      const csvContent = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `lemar-escala-rc03.csv`
+        });
+      }
+    }
+
+    // =========================================================================
+    // 11. CHANGE ADM PASSWORD MODAL
+    // =========================================================================
+    function openAdmPasswordModal() {
+      const cur = document.getElementById(`adm-pw-current`);
+      const nw = document.getElementById(`adm-pw-new`);
+      const cfm = document.getElementById(`adm-pw-confirm`);
+      const err = document.getElementById(`adm-pw-error`);
+      const ok = document.getElementById(`adm-pw-success`);
+      if (cur) cur.value = ``;
+      if (nw) nw.value = ``;
+      if (cfm) cfm.value = ``;
+      if (err) err.classList.add(`hidden`);
+      if (ok) ok.classList.add(`hidden`);
+      const modal = document.getElementById(`adm-pw-modal`);
+      if (modal) modal.classList.remove(`hidden`);
+    }
+
+    function closeAdmPasswordModal() {
+      const modal = document.getElementById(`adm-pw-modal`);
+      if (modal) modal.classList.add(`hidden`);
+    }
+
+    async function submitChangeAdmPassword(event) {
+      event.preventDefault();
+      const curEl = document.getElementById(`adm-pw-current`);
+      const nwEl = document.getElementById(`adm-pw-new`);
+      const cfmEl = document.getElementById(`adm-pw-confirm`);
+      const errEl = document.getElementById(`adm-pw-error`);
+      const okEl = document.getElementById(`adm-pw-success`);
+
+      if (errEl) errEl.classList.add(`hidden`);
+      if (okEl) okEl.classList.add(`hidden`);
+      if (!curEl || !nwEl || !cfmEl) return;
+
+      const cur = String(curEl.value || ``).trim();
+      const nw = String(nwEl.value || ``).trim();
+      const cfm = String(cfmEl.value || ``).trim();
+
+      if (cur !== appState.admPassword) {
+        showInlineError(`adm-pw-error`, `A senha atual informada não confere.`);
+        return;
+      }
+      if (nw.length < 6) {
+        showInlineError(`adm-pw-error`, `A nova senha deve conter pelo menos 6 caracteres.`);
+        return;
+      }
+      if (nw !== cfm) {
+        showInlineError(`adm-pw-error`, `A confirmação da nova senha não coincide.`);
+        return;
+      }
+
+      appState.admPassword = nw;
+      await persistState();
+      if (okEl) {
+        okEl.textContent = `Senha administrativa atualizada com sucesso.`;
+        okEl.classList.remove(`hidden`);
+      }
+      curEl.value = ``;
+      nwEl.value = ``;
+      cfmEl.value = ``;
+    }
+
+    // =========================================================================
+    // 12. MAIN VIEW ROUTER & BOOTSTRAP
+    // =========================================================================
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderApp() {
+      const authView = document.getElementById(`auth-view`);
+      const collabView = document.getElementById(`collab-view`);
+      const admView = document.getElementById(`adm-view`);
+      const headerActions = document.getElementById(`header-actions`);
+      const btnAdmPw = document.getElementById(`btn-open-adm-pw`);
+      const userNameEl = document.getElementById(`session-user-name`);
+      const userRoleEl = document.getElementById(`session-user-role`);
+
+      if (!appState.session) {
+        if (authView) authView.classList.remove(`hidden`);
+        if (collabView) collabView.classList.add(`hidden`);
+        if (admView) admView.classList.add(`hidden`);
+        if (headerActions) headerActions.classList.add(`hidden`);
+        switchAuthTab(uiState.authTab);
+        refreshIcons();
+        return;
+      }
+
+      if (authView) authView.classList.add(`hidden`);
+      if (headerActions) headerActions.classList.remove(`hidden`);
+
+      if (appState.session.type === `adm`) {
+        if (collabView) collabView.classList.add(`hidden`);
+        if (admView) admView.classList.remove(`hidden`);
+        if (btnAdmPw) btnAdmPw.classList.remove(`hidden`);
+        if (userNameEl) userNameEl.textContent = DEFAULT_ADM_USER;
+        if (userRoleEl) userRoleEl.textContent = `Gestão Administrativa`;
+        renderAdmView();
+      } else {
+        const person = appState.staff.find(function (p) {
+          return cleanCpf(p.cpf) === cleanCpf(appState.session.cpf);
+        });
+        if (!person || person.status === `Inativo`) {
+          handleLogout();
+          return;
+        }
+        if (admView) admView.classList.add(`hidden`);
+        if (collabView) collabView.classList.remove(`hidden`);
+        if (btnAdmPw) btnAdmPw.classList.add(`hidden`);
+        if (userNameEl) userNameEl.textContent = person.name;
+        if (userRoleEl) userRoleEl.textContent = person.sector;
+        renderCollabView();
+      }
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      uiState.collabWeek = getCurrentWeekNumber();
+      renderApp();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
