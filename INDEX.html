@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<!-- saved from url=(0039)https://controledeescalarc03.pages.dev/ -->
+<html lang="pt-BR" data-theme="dark" style="--pri-txt: #FFC700;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="design-style" content="carbon"><title>Lemar Transportes - Sistema de Escala Rotativa RC03</title>
+<script>try{var t=localStorage.getItem('lemar_theme')||'auto';var d=t==='dark'||(t==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./INDEX_files/css2" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121212;--s1:#181818;--s2:#1E1E1E;--s3:#282828;--s4:#333;--row-alt:#222;--ink:#FAFAFA;--ink2:#C8C8C8;--ink3:#8E8E8E;--out:#6B6B6B;--outv:#474747;--pri:#FFC700;--prih:#E5B300;--onpri:#141414;--pri-txt:#FFC700;--pric:#3D3000;--onpric:#FFE169;--pos:#22C55E;--posbg:#0E2E1A;--posbd:#1F5C33;--warn:#FBBF24;--warnbg:#332400;--warnbd:#7A560C;--err:#FF7B7B;--errbg:#331313;--errbd:#7A2626;--fol:#60A5FA;--folbg:#14263B;--folbd:#264A73;--inabg:#2A2222;--inatext:#E0B4B4;--d-green:#22C55E;--d-blue:#3B82F6;--d-purple:#A855F7;--d-amber:#F59E0B;--d-cyan:#06B6D4;--d-red:#EF4444;--d-gray:#9CA3AF;--glow:0 0 0 1px rgba(255,199,0,.28),0 0 22px rgba(255,199,0,.20),0 0 44px rgba(255,199,0,.08);--r-lg:.75rem;--r-md:.5rem;--r-sm:.375rem;--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html[data-theme="light"]{color-scheme:light;--bg:#F1F1F1;--s1:#FFFFFF;--s2:#FFFFFF;--s3:#F2F2F2;--s4:#E6E6E6;--row-alt:#F7F7F7;--ink:#1A1A1A;--ink2:#4A4A4A;--ink3:#7A7A7A;--out:#A8A8A8;--outv:#C9C9C9;--pri:#FFC700;--prih:#E5B300;--onpri:#141414;--pri-txt:#8A6D00;--pric:#FFF4CC;--onpric:#6B5300;--pos:#15803D;--posbg:#E6F7EC;--posbd:#B7E4C7;--warn:#A16207;--warnbg:#FEF6E0;--warnbd:#F0DCA0;--err:#C0392B;--errbg:#FDECEA;--errbd:#F5C6C0;--fol:#1D5FA8;--folbg:#E7F0FB;--folbd:#BFD6F0;--inabg:#F5EDED;--inatext:#8A5A5A;--d-green:#16A34A;--d-blue:#2563EB;--d-purple:#9333EA;--d-amber:#D97706;--d-cyan:#0891B2;--d-red:#DC2626;--d-gray:#6B7280;--glow:0 0 0 1px rgba(230,170,0,.45),0 0 20px rgba(230,170,0,.28),0 0 40px rgba(230,170,0,.12)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip;margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background-color 200ms,color 200ms}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.h{display:none!important}
+.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ico.sm{width:15px;height:15px}
+header{position:sticky;top:0;z-index:40;background:var(--s1);border-bottom:2px solid var(--outv);padding:14px 24px;box-shadow:0 2px 10px rgba(0,0,0,.22);transition:background-color 200ms,border-color 200ms}
+html[data-theme="light"] header{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.hi{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+h1{font-family:var(--sans);font-size:clamp(1.2rem,1.08rem+.45vw,1.45rem);font-weight:300;letter-spacing:-.01em;line-height:1.15;margin:0;color:var(--ink);padding-bottom:4px;border-bottom:2px solid var(--pri);display:inline-block}
+h1 b{font-weight:700;color:var(--pri-txt)}
+.m{font-family:var(--mono);font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--ink2);margin:0}
+.hx{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sb2{display:flex;align-items:center;gap:10px;background:var(--s2);border:2px solid var(--outv);border-radius:var(--r-md);padding:6px 16px;min-height:44px}
+.sn{font-weight:600;font-size:.875rem}
+.sr{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--pri-txt)}
+.themebar{display:inline-flex;border:2px solid var(--outv);border-radius:var(--r-md);overflow:hidden;background:var(--s2)}
+.themebar button{display:flex;align-items:center;justify-content:center;width:42px;height:42px;background:transparent;border:0;border-right:1px solid var(--outv);color:var(--ink2);cursor:pointer;transition:background-color 120ms,color 120ms}
+.themebar button:last-child{border-right:0}
+.themebar button:hover{background:var(--s3);color:var(--ink)}
+.themebar button.on{background:var(--pric);color:var(--pri-txt)}
+main{max-width:1440px;margin:0 auto;padding:24px;display:grid;gap:24px}
+main *{min-width:0}
+.L{background:var(--s2);border:2px solid var(--outv);border-radius:var(--r-lg);padding:24px;transition:background-color 200ms,border-color 200ms}
+.LH{background:var(--s3);border:2px solid var(--outv);border-radius:var(--r-lg);padding:16px}
+.S{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:8px;border-bottom:2px solid var(--outv);margin-bottom:16px}
+.S>div:first-child>.m::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pri);margin-right:9px;vertical-align:middle;box-shadow:0 0 0 3px rgba(255,199,0,.15)}
+h2{font-family:var(--sans);font-size:clamp(1.2rem,1.08rem+.45vw,1.45rem);font-weight:300;line-height:1.2;margin:0}
+h2 b,h3 b{font-weight:600}
+h3{font-family:var(--sans);font-size:clamp(1.05rem,.98rem+.25vw,1.15rem);font-weight:300;margin:0}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--r-md);border:1px solid var(--out);background:var(--s3);color:var(--ink);font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 120ms,border-color 120ms,color 120ms;font-size:.875rem}
+.b:hover:not(:disabled){background:var(--s4);border-color:var(--pri)}
+.bp{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:600}
+.bp:hover:not(:disabled){background:var(--prih);border-color:var(--prih)}
+.bg{background:transparent;color:var(--ink2);border-color:var(--outv)}
+.bg:hover:not(:disabled){color:var(--ink);background:var(--s3)}
+.bd{background:var(--errbg);color:var(--err);border-color:var(--errbd)}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-family:var(--mono);font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--ink2)}
+input,select{height:52px;padding:0 16px;background:var(--s1);border:2px solid var(--outv);border-radius:var(--r-md);color:var(--ink);width:100%;transition:background-color 120ms,border-color 120ms}
+input:hover,select:hover{background:var(--s3);border-color:var(--out)}
+input:focus,select:focus{outline:none;background:var(--s3);border-color:var(--pri)}
+select{cursor:pointer}
+.pw{position:relative}
+.pw input{padding-right:52px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--ink2);cursor:pointer;padding:8px;display:flex;align-items:center;border-radius:var(--r-sm)}
+.pw button:hover{color:var(--pri-txt);background:var(--s4)}
+.n{display:flex;align-items:flex-start;gap:10px;padding:16px;background:var(--s1);border:2px solid var(--outv);border-left:4px solid var(--pri);border-radius:var(--r-lg);font-size:.9375rem}
+.ne{background:var(--errbg);border-color:var(--errbd);border-left-color:var(--d-red)}
+.np{background:var(--posbg);border-color:var(--posbd);border-left-color:var(--d-green)}
+.nw{background:var(--warnbg);border-color:var(--warnbd);border-left-color:var(--d-amber)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.k>div{background:var(--s2);border:2px solid var(--outv);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:4px}
+.k>div.key{border-bottom:3px solid var(--pri);box-shadow:var(--glow)}
+#ak>div:nth-child(1){border-top:3px solid var(--d-green)}
+#ak>div:nth-child(2){border-top:3px solid var(--d-blue)}
+#ak>div:nth-child(3){border-top:3px solid var(--d-amber)}
+#ak>div:nth-child(4){border-top:3px solid var(--d-red)}
+#ck>div:nth-child(1){border-top:3px solid var(--d-green)}
+#ck>div:nth-child(2){border-top:3px solid var(--d-blue)}
+#ck>div:nth-child(3){border-top:3px solid var(--pri);box-shadow:var(--glow)}
+.k .v{font-family:var(--mono);font-weight:500;font-size:1.75rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.k .s{font-size:.875rem;color:var(--ink2)}
+.p{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:var(--r-sm);border:1px solid transparent;width:fit-content}
+.pw2{background:var(--posbg);color:var(--pos);border-color:var(--posbd)}
+.pf{background:var(--folbg);color:var(--fol);border-color:var(--folbd)}
+.po{background:var(--inabg);color:var(--inatext);border-color:var(--errbd)}
+.pg{background:var(--pric);color:var(--onpric);border-color:var(--pri)}
+.pb{background:var(--s3);color:var(--ink2);border-color:var(--outv)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;background:transparent;border:2px solid var(--outv);border-radius:var(--r-md);color:var(--ink2);font-family:var(--sans);font-size:.875rem;font-weight:500;cursor:pointer;transition:all 120ms;white-space:nowrap}
+.tabs button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--d-gray);flex-shrink:0;transition:box-shadow 120ms}
+.tabs button:nth-child(1)::before{background:var(--d-gray)}
+.tabs button:nth-child(2)::before{background:var(--d-green)}
+.tabs button:nth-child(3)::before{background:var(--d-blue)}
+.tabs button:nth-child(4)::before{background:var(--d-purple)}
+.tabs button:nth-child(5)::before{background:var(--d-amber)}
+.tabs button:nth-child(6)::before{background:var(--d-cyan)}
+.tabs button:hover{border-color:var(--out);color:var(--ink);background:var(--s3)}
+.tabs button.on{border-color:var(--pri);color:var(--pri-txt);background:var(--pric);font-weight:600}
+.tabs button.on::before{box-shadow:0 0 0 3px rgba(255,199,0,.2)}
+.tabs button b{font-family:var(--mono);font-weight:600;color:var(--ink3)}
+.tabs button.on b{color:var(--pri-txt)}
+.tb{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:16px}
+.tb .f{flex:1 1 200px;min-width:180px}
+.sc{overflow:auto;border:2px solid var(--outv);background:var(--s1);max-height:68vh;border-radius:var(--r-lg)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:5px 7px;border-bottom:1px solid var(--outv);font-size:.8125rem;text-align:center;white-space:nowrap}
+thead th{position:sticky;top:0;z-index:4;background:var(--s3);color:var(--ink2);font-family:var(--mono);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;padding:10px 7px;border-bottom:2px solid var(--out)}
+.dg td{padding:0}
+.dg input{height:28px;text-align:center;font-family:var(--mono);font-size:.78rem;font-weight:600;border-radius:0;padding:0;border:0;border-bottom:1px solid var(--outv);background:transparent}
+.dg input.z{color:var(--out)}
+.dg td.hr{position:sticky;left:0;z-index:3;background:var(--s3);font-family:var(--mono);font-size:.78rem;font-weight:600;padding:0 10px;text-align:left}
+.dg tfoot td{background:var(--s3);font-family:var(--mono);font-size:.78rem;font-weight:600;padding:7px}
+.mx th.c1,.mx td.c1{position:sticky;left:0;z-index:3;background:var(--s2);width:46px;min-width:46px}
+.mx th.c2,.mx td.c2{position:sticky;left:46px;z-index:3;background:var(--s2);min-width:290px;text-align:left;border-right:2px solid var(--out)}
+.mx thead th.c1,.mx thead th.c2{z-index:6;background:var(--s3)}
+.mx tr:nth-child(even) td{background:var(--row-alt)}
+.mx tr:nth-child(even) td.c1,.mx tr:nth-child(even) td.c2{background:var(--s2)}
+.mx tr.v td.c2{background:var(--pric)}
+.mx tr.v td.c2 .nm{color:var(--onpric);font-style:italic}
+.mx tr.ina td.c2 .nm{color:var(--ink3);text-decoration:line-through}
+.nm{font-weight:600;font-size:.84rem;line-height:1.25;color:var(--ink)}
+.sb3{font-family:var(--mono);font-size:.72rem;color:var(--ink2);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:3px}
+.cl{width:36px;height:34px;border-radius:var(--r-sm);border:1px solid transparent;font-family:var(--mono);font-size:.78rem;font-weight:600;cursor:pointer;transition:transform 120ms,border-color 120ms}
+.cl:hover{border-color:var(--pri);transform:translateY(-1px)}
+.cl.t{background:var(--posbg);color:var(--pos);border-color:var(--posbd)}
+.cl.f{background:var(--folbg);color:var(--fol);border-color:var(--folbd)}
+.cl.e{box-shadow:inset 0 -2px 0 var(--pri)}
+.cv td{font-family:var(--mono);font-size:.75rem;padding:5px 6px}
+.cv td.ok{color:var(--pos);background:var(--posbg)}
+.cv td.gp{color:var(--err);background:var(--errbg);font-weight:700}
+.cv td.hr{position:sticky;left:0;background:var(--s3);font-weight:600;text-align:left;padding-left:10px;z-index:2}
+.dy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
+.dy>div{background:var(--s2);border:2px solid var(--outv);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:8px;justify-content:space-between;min-height:175px}
+.dy>div.w{border-left:4px solid var(--d-green)}
+.dy>div.f{border-left:4px solid var(--d-blue);background:var(--s1)}
+.dy>div.td{border-color:var(--pri);border-top:3px solid var(--pri);box-shadow:var(--glow)}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(92px,100%),1fr));gap:6px}
+.wk button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:4px 8px;background:var(--s1);border:2px solid var(--outv);border-radius:var(--r-md);cursor:pointer;min-height:48px;text-align:left;transition:background-color 120ms,border-color 120ms}
+.wk button:hover{background:var(--s3);border-color:var(--out)}
+.wk button.on{background:var(--pric);border-color:var(--pri);box-shadow:var(--glow)}
+.wk .n2{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--ink)}
+.wk button.on .n2{color:var(--pri-txt)}
+.dt{display:flex;gap:2px;width:100%}
+.dt i{height:5px;flex:1;border-radius:2px}
+.dt i.w{background:var(--d-green)}
+.dt i.f{background:var(--d-blue);opacity:.45}
+.au{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+ul.ls{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:240px;overflow-y:auto}
+ul.ls li{padding:10px;background:var(--s1);border:2px solid var(--outv);border-radius:var(--r-md);font-size:.85rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.mc{background:var(--s2);border:2px solid var(--out);border-top:3px solid var(--pri);border-radius:var(--r-lg);width:100%;max-width:660px;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 30px rgba(255,199,0,.12);display:grid;gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ltabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--outv);margin-bottom:24px}
+.ltabs button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 8px;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--ink2);font-family:var(--sans);font-size:1rem;font-weight:500;cursor:pointer;transition:all 120ms}
+.ltabs button:hover{color:var(--ink)}
+.ltabs button.on{border-bottom-color:var(--pri);color:var(--pri-txt);font-weight:600}
+@media(max-width:900px){main{padding:16px;gap:16px}.L{padding:18px}}
+@media(max-width:700px){
+main{padding:10px;gap:14px}.L{padding:14px}.g2{grid-template-columns:1fr}.mx th.c2,.mx td.c2{min-width:185px}
+header{padding:6px 10px}
+.hi{flex-wrap:nowrap;gap:6px;align-items:center}
+.hi>div:first-child{min-width:0;flex:1 1 auto}
+h1{font-size:.92rem;padding-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+.hi .m{display:none}
+.themebar button{width:30px;height:30px}
+.themebar button .ico{width:14px;height:14px}
+.sb2{padding:2px 8px;min-height:30px;gap:6px}
+.sb2>.ico{display:none}
+.sn{font-size:.7rem;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr{display:none}
+.hx{gap:4px;flex-wrap:nowrap}
+.hx .b{min-height:30px;padding:3px 7px;font-size:0;gap:0}
+.hx .b .ico{width:14px;height:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<header><div class="hi"><div><h1><b>LEMAR</b> TRANSPORTES</h1><p class="m">Gestao de Escala Rotativa · Plano RC03</p></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<div id="hx" class="hx h"><div class="sb2"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><div><div id="sn" class="sn">Usuario</div><div id="sr" class="sr">Perfil</div></div></div><button class="b bg" onclick="logout()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>Sair</button></div>
+<div class="themebar" id="tbar"><button data-t="light" onclick="setTheme(this.dataset.t)" title="Tema claro" aria-label="Tema claro" class=""><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><button data-t="dark" onclick="setTheme(this.dataset.t)" title="Tema escuro" aria-label="Tema escuro" class="on"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><button data-t="auto" onclick="setTheme(this.dataset.t)" title="Automatico (segue o sistema)" aria-label="Tema automatico" class=""><svg class="ico" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></button></div>
+</div></div></header>
+<main>
+<section id="va" style="max-width:560px;width:100%;margin:40px auto" class=""><div class="L">
+<div class="S"><div><p class="m">Acesso ao Sistema</p><h2>Consulta de Escala <b>Plano RC03</b></h2></div></div>
+<div class="ltabs">
+<button id="ta" class="on" onclick="tab('c')"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Colaborador</button>
+<button id="tb" onclick="tab('a')"><svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Acesso ADM</button></div>
+<form id="fc" style="display:grid;gap:20px" onsubmit="lc(event)">
+<div class="f"><label for="icpf">CPF do Colaborador</label><input id="icpf" inputmode="numeric" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="mk(this)"></div>
+<div class="f"><label for="icpw">Senha (4 primeiros digitos do CPF)</label><div class="pw"><input id="icpw" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" autocapitalize="off" spellcheck="false" value=""><button type="button" onclick="tog('icpw',this)" aria-label="Mostrar senha"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+<div id="ec" class="n ne h"></div>
+<button class="b bp" type="submit" style="min-height:52px;font-size:.95rem"><svg class="ico" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line></svg>Entrar na Minha Escala</button></form>
+<form id="fa" class="h" style="display:grid;gap:20px" onsubmit="la(event)">
+<div class="f"><label for="iau">Usuario Administrativo</label><input id="iau" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+<div class="f"><label for="iap">Senha Administrativa</label><div class="pw"><input id="iap" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" value=""><button type="button" onclick="tog('iap',this)" aria-label="Mostrar senha"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+<div id="ea" class="n ne h"></div>
+<button class="b bp" type="submit" style="min-height:52px;font-size:.95rem"><svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Acessar Painel ADM</button></form>
+</div></section>
+<section id="vc" class="h" style="display:grid;gap:24px">
+<div id="ck" class="k"></div>
+<div class="L"><div class="S"><div><p class="m">Escala Individual · 52 Semanas</p><h2 id="ch">Semana</h2></div><div id="cs" class="m"></div></div>
+<div class="tb"><button class="b" onclick="sw(-1)">Semana Anterior</button><button class="b bp" onclick="now()">Semana Atual</button><button class="b" onclick="sw(1)">Proxima Semana</button>
+<div class="f"><label for="cm">Ir para Mes</label><select id="cm" onchange="jm(this.value)"></select></div>
+<div class="f"><label for="cw">Semana do Calendario</label><select id="cw" onchange="pw(this.value)"></select></div></div>
+<div id="cd" class="dy"></div></div>
+<div class="L"><div class="S"><div><p class="m">Visao Anual Consolidada</p><h3>Todas as <b>Semanas</b></h3></div><p class="m">Clique em qualquer semana</p></div><div id="cst" class="wk"></div></div>
+</section>
+<section id="va2" class="h" style="display:grid;gap:24px">
+<div id="ak" class="k"></div><div id="ab" class="n np h"></div>
+<div class="L"><div class="S"><div><p class="m">Necessidade de Saidas por Horario e Dia</p><h2>Demanda do <b>Cliente</b></h2></div><div id="db" class="p pg">-</div></div>
+<div class="tb"><button class="b bp" onclick="regen()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>Regerar Escala pela Demanda</button><button class="b" onclick="edem()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Baixar Modelo (.csv)</button><label class="b" style="cursor:pointer"><svg class="ico sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>Importar Planilha<input type="file" accept=".csv,.txt" class="h" onchange="idem(this.files)"></label><button class="b bg" onclick="rdem()">Restaurar Padrao</button></div>
+<div class="sc" style="max-height:55vh"><div id="dg"></div></div></div>
+<div class="L"><div class="S"><div><p class="m">Cobertura Hora x Dia</p><h2>Matriz de <b>Cobertura</b></h2></div><div id="cb" class="p pw2">-</div></div>
+<div class="sc" style="max-height:55vh"><div id="cv"></div></div></div>
+<div class="L"><div class="S"><div><p class="m">Matriz Rotativa 42 Dias &amp; Escala Operativa</p><h2>Quadro Geral <b>Plano RC03</b></h2></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="b bp" onclick="cadNew()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Cadastrar Colaborador</button><button class="b" onclick="etpl()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Baixar Template</button><label class="b" style="cursor:pointer"><svg class="ico sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg>Importar Cadastro<input type="file" accept=".csv,.txt" class="h" onchange="icad(this.files)"></label><button class="b" onclick="esch()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Exportar Planilha</button></div></div>
+<div id="tabs" class="tabs"></div>
+<div class="tb"><div class="f"><label for="as">Buscar Colaborador, CPF ou Placa</label><input id="as" oninput="rmx()"></div>
+<div class="f"><label for="ast">Status Cadastral</label><select id="ast" onchange="rmx()"><option value="all">Todos (Ativos e Inativos)</option><option value="Ativo">Somente Ativos</option><option value="Inativo">Somente Inativos</option></select></div>
+<div class="f"><label for="acy">Recorte do Ciclo (42 Dias)</label><select id="acy" onchange="rmx()"><option value="all">Ciclo Completo (S1 a S6 - 42 Dias)</option><option value="0">Semana 1</option><option value="1">Semana 2</option><option value="2">Semana 3</option><option value="3">Semana 4</option><option value="4">Semana 5</option><option value="5">Semana 6</option></select></div>
+<div class="f"><label for="atr">Filtrar Turma / Turno</label><select id="atr" onchange="rmx()"><option value="all">Todas as Turmas / Turnos</option></select></div></div>
+<div class="n" style="margin-bottom:16px"><svg class="ico sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><div><strong>Ajuste Pontual de Escala:</strong> Clique sobre qualquer celula de dia (TRABALHO ou FOLGA) na matriz abaixo para abrir a confirmacao de alteracao pontual. Clique no <strong>nome</strong> para editar o cadastro.</div></div>
+<div class="sc"><div id="mx"></div></div></div>
+<div class="L"><div class="S"><div><p class="m">Conformidade Trabalhista &amp; Cobertura Automatica</p><h3>Auditoria de Regras &amp; <b>Vagas Liberadas</b></h3></div></div><div id="au" class="au"></div></div>
+</section>
+</main>
+<div id="md" class="md h"><div class="mc"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:2px solid var(--outv);padding-bottom:8px"><div><p class="m" id="ml">Ajuste Pontual</p><h3 id="mt" style="margin:0">Confirmar Alteracao</h3></div><button class="b bg" onclick="cm()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>Fechar</button></div><div id="mb" style="display:grid;gap:16px"></div><div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;border-top:2px solid var(--outv);padding-top:16px"><button class="b" onclick="cm()">Cancelar</button><button id="mo" class="b bp" onclick="mok()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>Confirmar Alteracao</button></div></div></div>
+<div id="cd2" class="md h"><div class="mc"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:2px solid var(--outv);padding-bottom:8px"><div><p class="m" id="cl2">Cadastro de Colaborador</p><h3 id="ct2" style="margin:0">Novo Cadastro</h3></div><button class="b bg" onclick="cadClose()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>Fechar</button></div>
+<div class="g2"><div class="f" style="grid-column:1/-1"><label for="cn">Nome Completo</label><input id="cn" placeholder="NOME COMPLETO DO COLABORADOR"></div>
+<div class="f"><label for="cc">CPF</label><input id="cc" inputmode="numeric" maxlength="14" oninput="mk(this)" placeholder="000.000.000-00"></div>
+<div class="f"><label for="cr">Funcao</label><select id="cr" onchange="cadRole()"><option value="Motorista">Motorista Frota</option><option value="Analista ADM">Analista ADM</option><option value="Torre de Controle">Torre de Controle</option><option value="Lider de Patio">Lider de Patio</option><option value="Manobrista">Manobrista</option></select></div>
+<div class="f" id="fpl"><label for="cp">Placa do Veiculo</label><input id="cp" placeholder="ABC1D23"></div>
+<div class="f" id="fhr"><label for="chr">Horario de Saida</label><input id="chr" placeholder="05:30" maxlength="5"></div>
+<div class="f" id="ftu"><label for="ctu">Turma / Turno</label><input id="ctu" placeholder="A / B / ADM / TORRE"></div>
+<div class="f"><label for="cst2">Status Cadastral</label><select id="cst2"><option value="Ativo">Ativo</option><option value="Inativo">Inativo</option></select></div>
+</div>
+<div id="ce" class="n ne h"></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:2px solid var(--outv);padding-top:16px"><button id="cdel" class="b bd h" onclick="cadDel()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>Excluir</button><div style="display:flex;gap:8px;margin-left:auto"><button class="b" onclick="cadClose()">Cancelar</button><button class="b bp" onclick="cadSave()"><svg class="ico sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>Salvar Cadastro</button></div></div>
+</div></div>
+<script src="./INDEX_files/app.js.download"></script>
+<script>
+(function(){
+  function limpaSenhas(){var a=document.getElementById('icpw');if(a)a.value='';var b=document.getElementById('iap');if(b)b.value=''}
+  function preenche(){
+    try{
+      var c=localStorage.getItem('lemar_login');
+      var e=document.getElementById('icpf');
+      if(c&&e&&!e.value){var d='';for(var i=0;i<c.length;i++){d+=c[i];if(i===2||i===5)d+='.';if(i===8)d+='-'}e.value=d}
+      var u=localStorage.getItem('lemar_login_adm');
+      var f=document.getElementById('iau');
+      if(u&&f&&!f.value)f.value=u;
+    }catch(x){}
+    limpaSenhas();
+  }
+  document.addEventListener('submit',function(ev){
+    try{
+      var id=ev.target&&ev.target.id;
+      if(id==='fc'){var v=document.getElementById('icpf').value||'';var d='';for(var i=0;i<v.length;i++){var ch=v.charCodeAt(i);if(ch>47&&ch<58)d+=v[i]}if(d.length===11)localStorage.setItem('lemar_login',d)}
+      if(id==='fa'){var w=String(document.getElementById('iau').value||'').trim().toUpperCase();if(w)localStorage.setItem('lemar_login_adm',w)}
+    }catch(x){}
+    setTimeout(limpaSenhas,60);
+  },true);
+  window.addEventListener('pageshow',function(){setTimeout(function(){preenche();limpaSenhas()},50)});
+  window.addEventListener('focus',function(){limpaSenhas()});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preenche);else preenche();
+  setTimeout(preenche,400);
+})();
+</script>
+<!-- Cloudflare Pages Analytics --><script defer="" src="./INDEX_files/beacon.min.js.download" data-cf-beacon="{&quot;token&quot;: &quot;259bd00b5fa547888f4deb923de86a98&quot;}"></script><!-- Cloudflare Pages Analytics --><script src="./INDEX_files/sessao-fix.js.download"></script><div id="fx-auto" style="position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 99999; color: rgb(255, 255, 255); font: 12px / 1.45 monospace; padding: 10px 12px; border-radius: 6px; white-space: pre-wrap; max-height: 45vh; overflow: auto; box-shadow: rgba(0, 0, 0, 0.5) 0px 4px 18px; background: rgb(122, 38, 38);">Cadastro atualizado
+Atualizados: 71
+Novos: 14
+Total: 102
+Persistencia: NAO SALVO - apenas em memoria
+CPF repetido (mantidos separados): EDSON APARECIDO PEREIRA DA SILVA</div></body></html>
